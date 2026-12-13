@@ -1,0 +1,1150 @@
+[
+  {
+    "name": "Flat Belt Conveyor",
+    "group": "belt-conveyors",
+    "use": "Bridge two level machines without catching soft packs",
+    "detail": "small end pulleys at the transfer",
+    "slug": "flat-belt-conveyor"
+  },
+  {
+    "name": "Inclined Belt Conveyor",
+    "group": "belt-conveyors",
+    "use": "Raise cartons from floor level to a packing platform",
+    "detail": "grip pattern selected for the steepest loaded slope",
+    "slug": "inclined-belt-conveyor"
+  },
+  {
+    "name": "Curve Belt Conveyor",
+    "group": "belt-conveyors",
+    "use": "Turn individually wrapped items without losing their order",
+    "detail": "tapered rollers matched to the inside radius",
+    "slug": "curve-belt-conveyor"
+  },
+  {
+    "name": "Modular Belt Conveyor",
+    "group": "belt-conveyors",
+    "use": "Carry wet or regularly washed packs through production",
+    "detail": "replaceable interlocking belt modules",
+    "slug": "modular-belt-conveyor"
+  },
+  {
+    "name": "Steel Belt Conveyor",
+    "group": "belt-conveyors",
+    "use": "Support sharp metal pieces leaving a press",
+    "detail": "steel surface and protected return path",
+    "slug": "steel-belt-conveyor"
+  },
+  {
+    "name": "Aluminium Section Belt Conveyor",
+    "group": "belt-conveyors",
+    "use": "Fit a light transfer into a modular production cell",
+    "detail": "slotted profiles for sensors and guides",
+    "slug": "aluminium-section-belt-conveyor"
+  },
+  {
+    "name": "Manual Flat Belt Conveyor",
+    "group": "belt-conveyors",
+    "use": "Move small batches by hand between two benches",
+    "detail": "low resistance belt and accessible hand stations",
+    "slug": "manual-flat-belt-conveyor"
+  },
+  {
+    "name": "Heavy Duty Belt Conveyor",
+    "group": "belt-conveyors",
+    "use": "Carry dense loads between production bays",
+    "detail": "closely spaced supports under the loading point",
+    "slug": "heavy-duty-belt-conveyor"
+  },
+  {
+    "name": "Prime Technomet Belt Conveyor",
+    "group": "belt-conveyors",
+    "use": "Plan a transfer compatible with a specified belt layout",
+    "detail": "interface dimensions checked against the reference drawing",
+    "slug": "prime-technomet-belt-conveyor"
+  },
+  {
+    "name": "Belt Conveyor",
+    "group": "belt-conveyors",
+    "use": "Move uneven packages across a continuous surface",
+    "detail": "belt finish matched to the base of the package",
+    "slug": "belt-conveyor"
+  },
+  {
+    "name": "Idler Belt Conveyor",
+    "group": "belt-conveyors",
+    "use": "Support long conveying runs between process areas",
+    "detail": "replaceable idler sets along the carrying strand",
+    "slug": "idler-belt-conveyor"
+  },
+  {
+    "name": "Rubber Belt Conveyor",
+    "group": "belt-conveyors",
+    "use": "Move abrasive loads at a steady feed rate",
+    "detail": "wear cover chosen for the handled material",
+    "slug": "rubber-belt-conveyor"
+  },
+  {
+    "name": "PVC Belt Conveyor",
+    "group": "belt-conveyors",
+    "use": "Feed light dry cartons into automatic packing",
+    "detail": "smooth PVC surface for flat packs",
+    "slug": "pvc-belt-conveyor"
+  },
+  {
+    "name": "Packing Belt Conveyor",
+    "group": "belt-conveyors",
+    "use": "Share a stream of finished packs among packing stations",
+    "detail": "side work ledges and carton clearance",
+    "slug": "packing-belt-conveyor"
+  },
+  {
+    "name": "Inspection Belt Conveyor",
+    "group": "belt-conveyors",
+    "use": "Present products for visual checks before sealing",
+    "detail": "contrast surface and task lighting",
+    "slug": "inspection-belt-conveyor"
+  },
+  {
+    "name": "Portable Belt Conveyor",
+    "group": "belt-conveyors",
+    "use": "Connect temporary work areas across the plant",
+    "detail": "mobile frame with adjustable transfer height",
+    "slug": "portable-belt-conveyor"
+  },
+  {
+    "name": "Stacker Belt Conveyor",
+    "group": "belt-conveyors",
+    "use": "Build a stack or stockpile from a fixed feed",
+    "detail": "elevated discharge and adjustable reach",
+    "slug": "stacker-belt-conveyor"
+  },
+  {
+    "name": "Floor Belt Conveyor",
+    "group": "belt-conveyors",
+    "use": "Carry loads close to floor level through a working area",
+    "detail": "low profile return section",
+    "slug": "floor-belt-conveyor"
+  },
+  {
+    "name": "Rubber Floor Conveyor",
+    "group": "belt-conveyors",
+    "use": "Support bulky items at a low loading height",
+    "detail": "impact absorbing rubber surface",
+    "slug": "rubber-floor-conveyor"
+  },
+  {
+    "name": "Plastic Belt Conveyor",
+    "group": "belt-conveyors",
+    "use": "Move containers across a nonmetallic contact surface",
+    "detail": "polymer grade selected for the cleaning process",
+    "slug": "plastic-belt-conveyor"
+  },
+  {
+    "name": "Trough Belt Conveyor",
+    "group": "belt-conveyors",
+    "use": "Keep loose material centred over long runs",
+    "detail": "angled wing idlers supporting the belt edges",
+    "slug": "trough-belt-conveyor"
+  },
+  {
+    "name": "Modular Belt Curve Conveyor",
+    "group": "belt-conveyors",
+    "use": "Guide food packs around columns or equipment",
+    "detail": "side flexing links and curved wear strips",
+    "slug": "modular-belt-curve-conveyor"
+  },
+  {
+    "name": "Inclined Modular Belt Conveyor",
+    "group": "belt-conveyors",
+    "use": "Raise separated trays between processing levels",
+    "detail": "positive drive with optional flights",
+    "slug": "inclined-modular-belt-conveyor"
+  },
+  {
+    "name": "Z Type Modular Conveyor",
+    "group": "belt-conveyors",
+    "use": "Link two level transfer points across a height change",
+    "detail": "horizontal entry and exit with an inclined centre",
+    "slug": "z-type-modular-conveyor"
+  },
+  {
+    "name": "Automatic Z Type Conveyor",
+    "group": "belt-conveyors",
+    "use": "Meter parts into an elevated hopper",
+    "detail": "infeed sensors coordinated with hopper demand",
+    "slug": "automatic-z-type-conveyor"
+  },
+  {
+    "name": "Magnetic Belt Conveyor",
+    "group": "belt-conveyors",
+    "use": "Hold ferrous stampings against the belt during a climb",
+    "detail": "magnetic bed selected with sample parts",
+    "slug": "magnetic-belt-conveyor"
+  },
+  {
+    "name": "Wire Mesh Conveyor",
+    "group": "belt-conveyors",
+    "use": "Expose parts to airflow while moving through a process",
+    "detail": "mesh opening chosen for the smallest piece",
+    "slug": "wire-mesh-conveyor"
+  },
+  {
+    "name": "Garbage Conveyor Belt",
+    "group": "belt-conveyors",
+    "use": "Move mixed waste towards sorting stations",
+    "detail": "skirting to contain loose edges",
+    "slug": "garbage-conveyor-belt"
+  },
+  {
+    "name": "Roller Belt Conveyor",
+    "group": "belt-conveyors",
+    "use": "Support moving cases on a roller backed belt",
+    "detail": "rollers beneath the carrying surface",
+    "slug": "roller-belt-conveyor"
+  },
+  {
+    "name": "Industrial Belt Conveyor",
+    "group": "belt-conveyors",
+    "use": "Transfer bulk or packed goods across departments",
+    "detail": "serviceable drive and reinforced support frame",
+    "slug": "industrial-belt-conveyor"
+  },
+  {
+    "name": "Bag Handling Conveyor",
+    "group": "belt-conveyors",
+    "use": "Move filled sacks without their corners dipping into gaps",
+    "detail": "wide support surface for variable sack shapes",
+    "slug": "bag-handling-conveyor"
+  },
+  {
+    "name": "Gravity Roller Conveyor",
+    "group": "roller-conveyors",
+    "use": "Stage cases before a packing bench without a drive",
+    "detail": "free turning rollers spaced for the shortest carton",
+    "slug": "gravity-roller-conveyor"
+  },
+  {
+    "name": "Power Roller Conveyor",
+    "group": "roller-conveyors",
+    "use": "Release cases in sequence to a scanner",
+    "detail": "individually controlled roller zones",
+    "slug": "power-roller-conveyor"
+  },
+  {
+    "name": "Chain Driven Roller Conveyor",
+    "group": "roller-conveyors",
+    "use": "Move pallet loads between manufacturing cells",
+    "detail": "linked sprockets for positive drive",
+    "slug": "chain-driven-roller-conveyor"
+  },
+  {
+    "name": "Motorized Roller Conveyor",
+    "group": "roller-conveyors",
+    "use": "Run only the zones occupied by totes",
+    "detail": "motor rollers and occupancy sensors",
+    "slug": "motorized-roller-conveyor"
+  },
+  {
+    "name": "Mini Roller Conveyor",
+    "group": "roller-conveyors",
+    "use": "Transfer short cartons between adjacent machines",
+    "detail": "small diameter rollers with a close pitch",
+    "slug": "mini-roller-conveyor"
+  },
+  {
+    "name": "90 Degree Curved Roller Conveyor",
+    "group": "roller-conveyors",
+    "use": "Turn rigid totes through a right angle",
+    "detail": "tapered rollers and outer guide rail",
+    "slug": "90-degree-curved-roller-conveyor"
+  },
+  {
+    "name": "Flexible / Expandable Roller Conveyor",
+    "group": "roller-conveyors",
+    "use": "Create a temporary curved route to a loading bay",
+    "detail": "scissor frame with a variable working span",
+    "slug": "flexible-expandable-roller-conveyor"
+  },
+  {
+    "name": "Skate Wheel Conveyor",
+    "group": "roller-conveyors",
+    "use": "Guide lightweight cartons along a gravity lane",
+    "detail": "staggered rows of independently turning wheels",
+    "slug": "skate-wheel-conveyor"
+  },
+  {
+    "name": "Spiral Roller Conveyor",
+    "group": "roller-conveyors",
+    "use": "Lower rigid cartons through a compact spiral",
+    "detail": "curved roller flights around a common centre",
+    "slug": "spiral-roller-conveyor"
+  },
+  {
+    "name": "Roller Tables Conveyor",
+    "group": "roller-conveyors",
+    "use": "Receive parts beside a machine or packing bench",
+    "detail": "level table with adjustable end stops",
+    "slug": "roller-tables-conveyor"
+  },
+  {
+    "name": "Driven Live Roller Conveyors",
+    "group": "roller-conveyors",
+    "use": "Feed successive cases towards a merge point",
+    "detail": "linked live rollers with controllable drive sections",
+    "slug": "driven-live-roller-conveyors"
+  },
+  {
+    "name": "Expandable Roller Conveyor",
+    "group": "roller-conveyors",
+    "use": "Extend a packing line when dispatch peaks",
+    "detail": "nesting sections that collapse for storage",
+    "slug": "expandable-roller-conveyor"
+  },
+  {
+    "name": "Flexible Gravity Roller Conveyor",
+    "group": "roller-conveyors",
+    "use": "Create a mobile gravity route around columns",
+    "detail": "height adjustable mobile supports",
+    "slug": "flexible-gravity-roller-conveyor"
+  },
+  {
+    "name": "Desol Steel Flexible Expandable Conveyor",
+    "group": "roller-conveyors",
+    "use": "Match a steel expandable lane to an existing dock",
+    "detail": "extended pitch verified against the smallest load",
+    "slug": "desol-steel-flexible-expandable-conveyor"
+  },
+  {
+    "name": "Roller Conveyor",
+    "group": "roller-conveyors",
+    "use": "Transfer rigid flat bases across a row of rollers",
+    "detail": "roller spacing chosen to support the shortest base",
+    "slug": "roller-conveyor"
+  },
+  {
+    "name": "Heavy Duty Roller Conveyor",
+    "group": "roller-conveyors",
+    "use": "Transport heavy fixtures between machining stations",
+    "detail": "reinforced axles and cross members",
+    "slug": "heavy-duty-roller-conveyor"
+  },
+  {
+    "name": "Flexible Skate Wheel Conveyor",
+    "group": "roller-conveyors",
+    "use": "Unfold a light parcel run inside a vehicle",
+    "detail": "pivoting wheel rows on expandable arms",
+    "slug": "flexible-skate-wheel-conveyor"
+  },
+  {
+    "name": "Flexible Motorized Roller Conveyor",
+    "group": "roller-conveyors",
+    "use": "Drive cases along a changing dock route",
+    "detail": "powered sections on an articulated frame",
+    "slug": "flexible-motorized-roller-conveyor"
+  },
+  {
+    "name": "Flexible Roller Conveyor",
+    "group": "roller-conveyors",
+    "use": "Bend a temporary transfer route around floor obstacles",
+    "detail": "swivelling legs and flexible side structure",
+    "slug": "flexible-roller-conveyor"
+  },
+  {
+    "name": "Flexible Conveyor",
+    "group": "roller-conveyors",
+    "use": "Connect short term sorting stations during peak demand",
+    "detail": "compressible frame to reduce the parked footprint",
+    "slug": "flexible-conveyor"
+  },
+  {
+    "name": "Portable Roller Conveyor",
+    "group": "roller-conveyors",
+    "use": "Move a straight roller lane between work cells",
+    "detail": "casters and adjustable levelling supports",
+    "slug": "portable-roller-conveyor"
+  },
+  {
+    "name": "Pallet Roller Conveyor",
+    "group": "roller-conveyors",
+    "use": "Transfer loaded pallets through wrapping and storage",
+    "detail": "roller pitch matched to pallet runner orientation",
+    "slug": "pallet-roller-conveyor"
+  },
+  {
+    "name": "Rotary Roller Conveyor",
+    "group": "roller-conveyors",
+    "use": "Change the direction of travel at a junction",
+    "detail": "powered turntable with aligned exit positions",
+    "slug": "rotary-roller-conveyor"
+  },
+  {
+    "name": "Automatic Live Roller Conveyor",
+    "group": "roller-conveyors",
+    "use": "Accumulate totes without continuous contact",
+    "detail": "zone release based on downstream occupancy",
+    "slug": "automatic-live-roller-conveyor"
+  },
+  {
+    "name": "Industrial Free Roller Conveyor",
+    "group": "roller-conveyors",
+    "use": "Move fabricated parts manually across a work cell",
+    "detail": "free running steel rollers with end stops",
+    "slug": "industrial-free-roller-conveyor"
+  },
+  {
+    "name": "Idler Roller Conveyor",
+    "group": "roller-conveyors",
+    "use": "Support long profiles alongside a saw or press",
+    "detail": "individual idlers aligned to the machine datum",
+    "slug": "idler-roller-conveyor"
+  },
+  {
+    "name": "Gravity Floor Conveyor",
+    "group": "roller-conveyors",
+    "use": "Stage heavy bins on a low conveyor lane",
+    "detail": "low frame with gravity roller tracks",
+    "slug": "gravity-floor-conveyor"
+  },
+  {
+    "name": "Industrial Roller Conveyor",
+    "group": "roller-conveyors",
+    "use": "Connect production equipment handling rigid containers",
+    "detail": "replaceable rollers on a modular frame",
+    "slug": "industrial-roller-conveyor"
+  },
+  {
+    "name": "Telescopic Belt Conveyor",
+    "group": "truck-loading",
+    "use": "Reach inside a trailer from a fixed dock",
+    "detail": "nested booms and an operator end control",
+    "slug": "telescopic-belt-conveyor"
+  },
+  {
+    "name": "Truck Loader Mobile Belt Conveyor",
+    "group": "truck-loading",
+    "use": "Load vehicles directly from a ground level staging area",
+    "detail": "wheeled incline frame with adjustable discharge",
+    "slug": "truck-loader-mobile-belt-conveyor"
+  },
+  {
+    "name": "Box Transfer Conveyor",
+    "group": "truck-loading",
+    "use": "Move boxes across the gap between sortation and dispatch",
+    "detail": "small transition gap with adjustable guides",
+    "slug": "box-transfer-conveyor"
+  },
+  {
+    "name": "Truck Loading Conveyor",
+    "group": "truck-loading",
+    "use": "Bridge changes in vehicle floor height",
+    "detail": "adjustable boom elevation at the vehicle end",
+    "slug": "truck-loading-conveyor"
+  },
+  {
+    "name": "Truck Loading Unloading Belt Conveyor",
+    "group": "truck-loading",
+    "use": "Run cases in both directions across a dock",
+    "detail": "reversible drive with controls at the handover",
+    "slug": "truck-loading-unloading-belt-conveyor"
+  },
+  {
+    "name": "Mobile Telescopic Belt Conveyor",
+    "group": "truck-loading",
+    "use": "Serve several doorways with one extendable conveyor",
+    "detail": "mobile chassis and retractable boom",
+    "slug": "mobile-telescopic-belt-conveyor"
+  },
+  {
+    "name": "Truck Loading Conveyor with FMRC",
+    "group": "truck-loading",
+    "use": "Connect a loading boom to a flexible powered roller lane",
+    "detail": "matched speeds across the belt and roller handoff",
+    "slug": "truck-loading-conveyor-with-fmrc"
+  },
+  {
+    "name": "Loading Unloading Conveyor",
+    "group": "truck-loading",
+    "use": "Move a mix of inbound and outbound cartons",
+    "detail": "two way package flow at the bay",
+    "slug": "loading-unloading-conveyor"
+  },
+  {
+    "name": "Baggage Airport Conveyor",
+    "group": "truck-loading",
+    "use": "Transfer soft bags between handling areas",
+    "detail": "wide belt and raised edge protection",
+    "slug": "baggage-airport-conveyor"
+  },
+  {
+    "name": "Gravity Spiral Conveyor",
+    "group": "spiral-vertical",
+    "use": "Lower parcels from a mezzanine without a powered lift",
+    "detail": "spiral slope selected by package trials",
+    "slug": "gravity-spiral-conveyor"
+  },
+  {
+    "name": "Motorised Spiral Conveyor",
+    "group": "spiral-vertical",
+    "use": "Move a continuous flow between floors",
+    "detail": "driven helical track and guided entry",
+    "slug": "motorised-spiral-conveyor"
+  },
+  {
+    "name": "Vertical Reciprocating Conveyor",
+    "group": "spiral-vertical",
+    "use": "Transfer one batch at a time between landings",
+    "detail": "guided lift carriage with landing gates",
+    "slug": "vertical-reciprocating-conveyor"
+  },
+  {
+    "name": "Continuous Vertical Conveyor",
+    "group": "spiral-vertical",
+    "use": "Raise a steady sequence of cartons through a narrow shaft",
+    "detail": "spaced platforms with synchronised feeding",
+    "slug": "continuous-vertical-conveyor"
+  },
+  {
+    "name": "Vertical Screw Conveyor",
+    "group": "spiral-vertical",
+    "use": "Raise free flowing powders through an enclosed tube",
+    "detail": "vertical auger matched to the feed properties",
+    "slug": "vertical-screw-conveyor"
+  },
+  {
+    "name": "Vertical Conveyor",
+    "group": "spiral-vertical",
+    "use": "Move containers between floors in a compact shaft",
+    "detail": "landing arrangement matched to the floor plan",
+    "slug": "vertical-conveyor"
+  },
+  {
+    "name": "Spiral Conveyor",
+    "group": "spiral-vertical",
+    "use": "Change elevation without a long straight incline",
+    "detail": "central column with a continuous helical path",
+    "slug": "spiral-conveyor"
+  },
+  {
+    "name": "Spiral Freezer Conveyor",
+    "group": "spiral-vertical",
+    "use": "Extend cooling dwell time within a limited footprint",
+    "detail": "open belt surface for air circulation",
+    "slug": "spiral-freezer-conveyor"
+  },
+  {
+    "name": "Vertical Chain Conveyor",
+    "group": "spiral-vertical",
+    "use": "Elevate fixtures on a repeatable carrier path",
+    "detail": "synchronised lift chains and guided carriers",
+    "slug": "vertical-chain-conveyor"
+  },
+  {
+    "name": "Spiral Screw Conveyor",
+    "group": "spiral-vertical",
+    "use": "Meter granular material along an enclosed route",
+    "detail": "screw profile chosen for bulk density",
+    "slug": "spiral-screw-conveyor"
+  },
+  {
+    "name": "Slat Chain Conveyor",
+    "group": "slat-assembly",
+    "use": "Support rigid parts across a sequence of workstations",
+    "detail": "linked plates on parallel chains",
+    "slug": "slat-chain-conveyor"
+  },
+  {
+    "name": "Simple Slat Conveyor",
+    "group": "slat-assembly",
+    "use": "Carry standard fixtures between two work areas",
+    "detail": "flat slats with a straightforward return",
+    "slug": "simple-slat-conveyor"
+  },
+  {
+    "name": "Fasteners Slat Conveyor",
+    "group": "slat-assembly",
+    "use": "Present small hardware batches at a sorting station",
+    "detail": "close fitting plates and containment edges",
+    "slug": "fasteners-slat-conveyor"
+  },
+  {
+    "name": "Assembly Line Conveyor",
+    "group": "slat-assembly",
+    "use": "Set a repeatable pace between manual workstations",
+    "detail": "station lengths based on task times",
+    "slug": "assembly-line-conveyor"
+  },
+  {
+    "name": "Bike Assembly Line Conveyor",
+    "group": "slat-assembly",
+    "use": "Hold bike frames during fitting and inspection",
+    "detail": "frame location points for multiple models",
+    "slug": "bike-assembly-line-conveyor"
+  },
+  {
+    "name": "E-Bike / EV Assembly Conveyor",
+    "group": "slat-assembly",
+    "use": "Move electric two wheelers between build and test",
+    "detail": "fixture clearance for battery installation",
+    "slug": "e-bike-ev-assembly-conveyor"
+  },
+  {
+    "name": "E-Rickshaw Assembly Conveyor",
+    "group": "slat-assembly",
+    "use": "Support a three wheel chassis through assembly",
+    "detail": "wheel tracks matched to the chassis geometry",
+    "slug": "e-rickshaw-assembly-conveyor"
+  },
+  {
+    "name": "Scooter Assembly Conveyor",
+    "group": "slat-assembly",
+    "use": "Carry scooters through compact fitting stations",
+    "detail": "front wheel location and body panel clearance",
+    "slug": "scooter-assembly-conveyor"
+  },
+  {
+    "name": "Four Wheel / Vehicle Assembly Line",
+    "group": "slat-assembly",
+    "use": "Advance vehicles through final trim stations",
+    "detail": "paired wheel paths and model dependent spacing",
+    "slug": "four-wheel-vehicle-assembly-line"
+  },
+  {
+    "name": "Inverted Four Wheel Conveyor",
+    "group": "slat-assembly",
+    "use": "Carry body fixtures above a floor mounted track",
+    "detail": "four wheel carriers beneath the tooling",
+    "slug": "inverted-four-wheel-conveyor"
+  },
+  {
+    "name": "Industrial Slat Conveyor",
+    "group": "slat-assembly",
+    "use": "Move large fabrications through sequential operations",
+    "detail": "rigid plates on supported chain tracks",
+    "slug": "industrial-slat-conveyor"
+  },
+  {
+    "name": "Electronic Assembly Conveyor",
+    "group": "slat-assembly",
+    "use": "Move populated assemblies between test benches",
+    "detail": "static control options and task lights",
+    "slug": "electronic-assembly-conveyor"
+  },
+  {
+    "name": "Electrical Parts Assembly Belt Conveyor",
+    "group": "slat-assembly",
+    "use": "Pace small component fitting and wiring",
+    "detail": "adjustable work ledges and tool supports",
+    "slug": "electrical-parts-assembly-belt-conveyor"
+  },
+  {
+    "name": "Heavy Duty Assembling Conveyor",
+    "group": "slat-assembly",
+    "use": "Index large assemblies through build stations",
+    "detail": "reinforced fixture mounts for concentrated loads",
+    "slug": "heavy-duty-assembling-conveyor"
+  },
+  {
+    "name": "Assembly Line Belt Conveyor",
+    "group": "slat-assembly",
+    "use": "Move small products between staffed benches",
+    "detail": "continuous work surface with variable line speed",
+    "slug": "assembly-line-belt-conveyor"
+  },
+  {
+    "name": "Automotive Assembly Line Conveyor",
+    "group": "slat-assembly",
+    "use": "Sequence automotive subassemblies through inspection",
+    "detail": "model specific carriers and part identification",
+    "slug": "automotive-assembly-line-conveyor"
+  },
+  {
+    "name": "Slat Conveyor",
+    "group": "slat-assembly",
+    "use": "Carry products requiring a firm moving deck",
+    "detail": "plate width chosen for the load footprint",
+    "slug": "slat-conveyor"
+  },
+  {
+    "name": "Three Wheeler Assembly Line Conveyor",
+    "group": "slat-assembly",
+    "use": "Match chassis movement to three wheeler production",
+    "detail": "adjustable carrier pitch for different wheelbases",
+    "slug": "three-wheeler-assembly-line-conveyor"
+  },
+  {
+    "name": "Two Wheeler Assembly Line Conveyor",
+    "group": "slat-assembly",
+    "use": "Move motorcycles and scooters along a shared build route",
+    "detail": "interchangeable wheel and frame supports",
+    "slug": "two-wheeler-assembly-line-conveyor"
+  },
+  {
+    "name": "Cooler Assembly Line Conveyor",
+    "group": "slat-assembly",
+    "use": "Route appliance cabinets through component installation",
+    "detail": "wide base plates and access from both sides",
+    "slug": "cooler-assembly-line-conveyor"
+  },
+  {
+    "name": "Battery Assembly Line Conveyor",
+    "group": "slat-assembly",
+    "use": "Sequence battery packs between enclosed test stations",
+    "detail": "repeatable tray indexing for test connections",
+    "slug": "battery-assembly-line-conveyor"
+  },
+  {
+    "name": "Two Wheeler Battery Assembly Line Conveyor",
+    "group": "slat-assembly",
+    "use": "Transfer compact battery modules between fitting benches",
+    "detail": "locators matched to interchangeable module housings",
+    "slug": "two-wheeler-battery-assembly-line-conveyor"
+  },
+  {
+    "name": "Three Wheeler Battery Assembly Line Conveyor",
+    "group": "slat-assembly",
+    "use": "Carry battery trays from assembly to enclosure fitting",
+    "detail": "wide tray nests with handling clearance",
+    "slug": "three-wheeler-battery-assembly-line-conveyor"
+  },
+  {
+    "name": "Controller Assembly Line Belt Conveyor",
+    "group": "slat-assembly",
+    "use": "Transfer controller housings through fitting and test",
+    "detail": "position stops at test fixtures",
+    "slug": "controller-assembly-line-belt-conveyor"
+  },
+  {
+    "name": "Motor Assembly Line Conveyor",
+    "group": "slat-assembly",
+    "use": "Index motor housings through subassembly",
+    "detail": "fixture pockets matched to each casting",
+    "slug": "motor-assembly-line-conveyor"
+  },
+  {
+    "name": "Electric Motor Assembly Line Conveyor",
+    "group": "slat-assembly",
+    "use": "Move assembled electric motors to final checks",
+    "detail": "stations arranged for terminal and shaft access",
+    "slug": "electric-motor-assembly-line-conveyor"
+  },
+  {
+    "name": "Stator Assembly Line Belt Conveyor",
+    "group": "slat-assembly",
+    "use": "Present stator stacks for repetitive bench operations",
+    "detail": "non marking nests to support circular parts",
+    "slug": "stator-assembly-line-belt-conveyor"
+  },
+  {
+    "name": "E-Scooter Assembly Line Conveyor",
+    "group": "slat-assembly",
+    "use": "Carry electric scooters through wiring and fit out",
+    "detail": "dedicated cable and underbody access",
+    "slug": "e-scooter-assembly-line-conveyor"
+  },
+  {
+    "name": "Electric Operated Slat Conveyor",
+    "group": "slat-assembly",
+    "use": "Pace heavy products through powered stations",
+    "detail": "geared drive with adjustable indexing",
+    "slug": "electric-operated-slat-conveyor"
+  },
+  {
+    "name": "Hinge Slat Conveyor",
+    "group": "slat-assembly",
+    "use": "Support metal components across a jointed deck",
+    "detail": "hinged plates following the return path",
+    "slug": "hinge-slat-conveyor"
+  },
+  {
+    "name": "Hinge / Chip Conveyor",
+    "group": "special",
+    "use": "Collect metal cuttings below a machine tool",
+    "detail": "hinged steel links with a drained return",
+    "slug": "hinge-chip-conveyor"
+  },
+  {
+    "name": "Z Type Hinge Conveyor System",
+    "group": "special",
+    "use": "Raise scrap from a pit into a collection bin",
+    "detail": "flat pickup and elevated horizontal discharge",
+    "slug": "z-type-hinge-conveyor-system"
+  },
+  {
+    "name": "Chip Conveyor System",
+    "group": "special",
+    "use": "Separate machining chips from returning coolant",
+    "detail": "drain section and swarf collection hopper",
+    "slug": "chip-conveyor-system"
+  },
+  {
+    "name": "Pallet Conveyor",
+    "group": "special",
+    "use": "Route palletised goods between cells and storage",
+    "detail": "tracks matched to the pallet underside",
+    "slug": "pallet-conveyor"
+  },
+  {
+    "name": "Food Handling Conveyor",
+    "group": "special",
+    "use": "Move packaged foods between processing and packing",
+    "detail": "accessible cleaning surfaces and removable guides",
+    "slug": "food-handling-conveyor"
+  },
+  {
+    "name": "Pharma I-Beam Overhead Conveyor",
+    "group": "special",
+    "use": "Move suspended carriers between packaging rooms",
+    "detail": "enclosed carrier options and controlled transfer points",
+    "slug": "pharma-i-beam-overhead-conveyor"
+  },
+  {
+    "name": "X458 Overhead Conveyor",
+    "group": "special",
+    "use": "Suspend components on an X458 chain route",
+    "detail": "compatible trolley and track geometry",
+    "slug": "x458-overhead-conveyor"
+  },
+  {
+    "name": "Overhead Conveyor",
+    "group": "special",
+    "use": "Free floor space by carrying parts on suspended hangers",
+    "detail": "overhead route with spaced load bars",
+    "slug": "overhead-conveyor"
+  },
+  {
+    "name": "Inverted Conveyor",
+    "group": "special",
+    "use": "Support components from below while leaving the top clear",
+    "detail": "floor level chain with upright fixtures",
+    "slug": "inverted-conveyor"
+  },
+  {
+    "name": "Drag Chain Conveyor",
+    "group": "special",
+    "use": "Move heavy skids on parallel chain strands",
+    "detail": "positive tracking under the skid runners",
+    "slug": "drag-chain-conveyor"
+  },
+  {
+    "name": "Belt Curve Conveyor",
+    "group": "special",
+    "use": "Turn soft parcels between sorting lanes",
+    "detail": "curved belt guided at the outer edge",
+    "slug": "belt-curve-conveyor"
+  },
+  {
+    "name": "EV Assembly Line Conveyor Systems",
+    "group": "special",
+    "use": "Coordinate pack and chassis work on an EV line",
+    "detail": "synchronised feeds into a common assembly station",
+    "slug": "ev-assembly-line-conveyor-systems"
+  },
+  {
+    "name": "Dimensioning Weighing Scanning System",
+    "group": "special",
+    "use": "Capture parcel size, weight and identification in one pass",
+    "detail": "in line weighing and scanning tunnel",
+    "slug": "dimensioning-weighing-scanning-system"
+  },
+  {
+    "name": "Four Wheel Overhead Conveyor",
+    "group": "special",
+    "use": "Stabilise suspended assemblies on a multiwheel carrier",
+    "detail": "four wheel trolley distributing the hanger load",
+    "slug": "four-wheel-overhead-conveyor"
+  },
+  {
+    "name": "I-Beam Overhead Conveyor",
+    "group": "special",
+    "use": "Route hanging work through a series of process areas",
+    "detail": "beam trolley selected for load and bend radius",
+    "slug": "i-beam-overhead-conveyor"
+  },
+  {
+    "name": "X348 Overhead Conveyor",
+    "group": "special",
+    "use": "Move small suspended parts along a compact chain track",
+    "detail": "X348 trolley spacing matched to hanger pitch",
+    "slug": "x348-overhead-conveyor"
+  },
+  {
+    "name": "X678 Overhead Conveyor",
+    "group": "special",
+    "use": "Route large suspended fabrications between bays",
+    "detail": "X678 drive and trolley interface",
+    "slug": "x678-overhead-conveyor"
+  },
+  {
+    "name": "Heavy Duty I-Beam Overhead Conveyor",
+    "group": "special",
+    "use": "Carry bulky fixtures through elevated work areas",
+    "detail": "structural support points based on loaded hanger spacing",
+    "slug": "heavy-duty-i-beam-overhead-conveyor"
+  },
+  {
+    "name": "Light Duty I-Beam Overhead Conveyor",
+    "group": "special",
+    "use": "Convey small parts through finishing cells",
+    "detail": "light hanger set with compact bends",
+    "slug": "light-duty-i-beam-overhead-conveyor"
+  },
+  {
+    "name": "Warehouse Storage Overhead Conveyor",
+    "group": "special",
+    "use": "Buffer hanging stock above dispatch lanes",
+    "detail": "storage loops feeding controlled release points",
+    "slug": "warehouse-storage-overhead-conveyor"
+  },
+  {
+    "name": "Fully Automatic I-Beam Overhead Conveyor",
+    "group": "special",
+    "use": "Release carriers according to a production sequence",
+    "detail": "tracking sensors and automatic station release",
+    "slug": "fully-automatic-i-beam-overhead-conveyor"
+  },
+  {
+    "name": "Semi Automatic I-Beam Overhead Conveyor",
+    "group": "special",
+    "use": "Combine powered transfer with operator paced stations",
+    "detail": "local release points between driven sections",
+    "slug": "semi-automatic-i-beam-overhead-conveyor"
+  },
+  {
+    "name": "Manual I-Beam Overhead Conveyor",
+    "group": "special",
+    "use": "Move individual suspended loads by hand",
+    "detail": "free rolling trolleys and manual parking points",
+    "slug": "manual-i-beam-overhead-conveyor"
+  },
+  {
+    "name": "Food Industry I-Beam Overhead Conveyor",
+    "group": "special",
+    "use": "Route suspended food containers through handling areas",
+    "detail": "carrier design matched to the wash routine",
+    "slug": "food-industry-i-beam-overhead-conveyor"
+  },
+  {
+    "name": "Powder Coating Conveyor",
+    "group": "special",
+    "use": "Move hanging components through a coating process",
+    "detail": "hanger pitch based on the largest part envelope",
+    "slug": "powder-coating-conveyor"
+  },
+  {
+    "name": "Tow Line Conveyor",
+    "group": "special",
+    "use": "Move wheeled carts along a fixed factory route",
+    "detail": "floor chain coupled to cart tow pins",
+    "slug": "tow-line-conveyor"
+  },
+  {
+    "name": "Accumulator Chain Conveyor",
+    "group": "special",
+    "use": "Buffer fixture pallets before a busy workstation",
+    "detail": "individually released accumulation positions",
+    "slug": "accumulator-chain-conveyor"
+  },
+  {
+    "name": "Scrap Handling Conveyor",
+    "group": "special",
+    "use": "Take offcuts from presses to a central collection area",
+    "detail": "wide collection trough with edge protection",
+    "slug": "scrap-handling-conveyor"
+  },
+  {
+    "name": "Magnetic Chip Conveyor",
+    "group": "special",
+    "use": "Extract fine ferrous swarf from a coolant stream",
+    "detail": "moving magnets beneath a stationary surface",
+    "slug": "magnetic-chip-conveyor"
+  },
+  {
+    "name": "Z Type Chip Conveyor System",
+    "group": "special",
+    "use": "Take chips from a low machine outlet over a bin lip",
+    "detail": "cleated lift section with coolant drainage",
+    "slug": "z-type-chip-conveyor-system"
+  },
+  {
+    "name": "MS Cooling Conveyor",
+    "group": "special",
+    "use": "Provide cooling time between forming and packing",
+    "detail": "open transport bed on a mild steel frame",
+    "slug": "ms-cooling-conveyor"
+  },
+  {
+    "name": "Bottle Conveyor System",
+    "group": "special",
+    "use": "Feed upright bottles into filling or labelling equipment",
+    "detail": "adjustable neck and body guides",
+    "slug": "bottle-conveyor-system"
+  },
+  {
+    "name": "Stainless Steel Conveyor",
+    "group": "special",
+    "use": "Transfer packs through regular wash cycles",
+    "detail": "stainless frame with accessible joints",
+    "slug": "stainless-steel-conveyor"
+  },
+  {
+    "name": "Industrial Floor Conveyor",
+    "group": "special",
+    "use": "Move work carriers along a low level route",
+    "detail": "floor mounted drive and guided fixtures",
+    "slug": "industrial-floor-conveyor"
+  },
+  {
+    "name": "Fully Automatic Storage Handling Conveyor",
+    "group": "special",
+    "use": "Sequence loads between storage and retrieval positions",
+    "detail": "sensor based transfer confirmation",
+    "slug": "fully-automatic-storage-handling-conveyor"
+  },
+  {
+    "name": "Material Handling Conveyor",
+    "group": "special",
+    "use": "Connect receiving, storage and production transfers",
+    "detail": "modular sections aligned to adjacent equipment",
+    "slug": "material-handling-conveyor"
+  },
+  {
+    "name": "Scissor Lift",
+    "group": "special",
+    "use": "Align materials with work surfaces at different heights",
+    "detail": "lifting table with crossed support arms",
+    "slug": "scissor-lift"
+  },
+  {
+    "name": "Hand Pallet Truck",
+    "group": "special",
+    "use": "Move pallet loads over short floor routes",
+    "detail": "manually steered forks and a hydraulic lift",
+    "slug": "hand-pallet-truck"
+  },
+  {
+    "name": "Industrial Trolley",
+    "group": "special",
+    "use": "Stage components beside a production cell",
+    "detail": "wheeled deck with handles and optional shelves",
+    "slug": "industrial-trolley"
+  },
+  {
+    "name": "Workstation",
+    "group": "special",
+    "use": "Organise tools and parts around one assembly task",
+    "detail": "adjustable shelves and accessory rails",
+    "slug": "workstation"
+  },
+  {
+    "name": "Work Bench",
+    "group": "special",
+    "use": "Support manual fitting and inspection operations",
+    "detail": "rigid worktop with provision for task fixtures",
+    "slug": "work-bench"
+  },
+  {
+    "name": "Conveyor Roller",
+    "group": "special",
+    "use": "Replace a worn roller or specify a new roller lane",
+    "detail": "tube and axle interface matched to frame holes",
+    "slug": "conveyor-roller"
+  },
+  {
+    "name": "Wire Mesh Belt",
+    "group": "special",
+    "use": "Replace a process belt that must pass air or liquid",
+    "detail": "wire diameter and opening matched to product size",
+    "slug": "wire-mesh-belt"
+  },
+  {
+    "name": "Rubber Conveyor Belt",
+    "group": "special",
+    "use": "Renew the carrying surface of an existing line",
+    "detail": "cover grade matched to impact and abrasion",
+    "slug": "rubber-conveyor-belt"
+  },
+  {
+    "name": "Batch Coding Conveyor",
+    "group": "belt-conveyors",
+    "use": "Present each carton to an inkjet printer at a fixed distance",
+    "detail": "adjustable print head bracket and encoder mount",
+    "slug": "batch-coding-conveyor"
+  },
+  {
+    "name": "Flat Modular Belt Conveyor",
+    "group": "belt-conveyors",
+    "use": "Support trays on a level interlocking surface",
+    "detail": "replaceable flat modules and a positive sprocket drive",
+    "slug": "flat-modular-belt-conveyor"
+  },
+  {
+    "name": "Ball Type Assembly Line Conveyor",
+    "group": "slat-assembly",
+    "use": "Rotate supported fixtures between manual fitting tasks",
+    "detail": "ball transfer deck for multidirectional motion",
+    "slug": "ball-type-assembly-line-conveyor"
+  },
+  {
+    "name": "Chain Conveyor",
+    "group": "special",
+    "use": "Carry rigid skids along parallel strands",
+    "detail": "chain spacing aligned to the skid runners",
+    "slug": "chain-conveyor"
+  },
+  {
+    "name": "Diverting and Sorting Conveyor",
+    "group": "special",
+    "use": "Separate parcels into destination lanes",
+    "detail": "tracking inputs and timed transfer modules",
+    "slug": "diverting-and-sorting-conveyor"
+  },
+  {
+    "name": "Pusher Sorter",
+    "group": "special",
+    "use": "Push selected rigid boxes across a short transfer",
+    "detail": "stroke selected for carton width and divert travel",
+    "slug": "pusher-sorter"
+  },
+  {
+    "name": "Swivel Sorter",
+    "group": "special",
+    "use": "Steer flat based packages towards an angled exit",
+    "detail": "pivoting wheel rows with selectable direction",
+    "slug": "swivel-sorter"
+  },
+  {
+    "name": "Linear Arm Sorter",
+    "group": "special",
+    "use": "Guide items to a side lane using a moving arm",
+    "detail": "linear actuator coordinated with parcel position",
+    "slug": "linear-arm-sorter"
+  },
+  {
+    "name": "Tilt Tray Sorter",
+    "group": "special",
+    "use": "Discharge individual items from moving trays",
+    "detail": "tilting carriers matched to destination chutes",
+    "slug": "tilt-tray-sorter"
+  },
+  {
+    "name": "Popup Sorter",
+    "group": "special",
+    "use": "Lift selected cartons onto a transverse transfer",
+    "detail": "rising belt strips between transport rollers",
+    "slug": "popup-sorter"
+  },
+  {
+    "name": "Sweep Sorter",
+    "group": "special",
+    "use": "Sweep selected packages into a collection lane",
+    "detail": "rotary arm clearance based on parcel height",
+    "slug": "sweep-sorter"
+  },
+  {
+    "name": "Custom Metal Fabrication",
+    "group": "special",
+    "use": "Integrate storage racks and work supports with a conveyor line",
+    "detail": "fabricated frames and compartments to site drawings",
+    "slug": "custom-metal-fabrication"
+  }
+]

@@ -1,0 +1,8 @@
+node_modules/
+.next/
+.next-dev/
+*.tsbuildinfo
+.env*
+.vercel/
+.qa/
+next-env.d.ts

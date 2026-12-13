@@ -1,0 +1,162 @@
+.track {
+  background: var(--navy);
+}
+.demo {
+  height: calc(100svh - var(--nav));
+  width: 100%;
+  color: white;
+  overflow: hidden;
+  position: relative;
+  isolation: isolate;
+}
+.demo.visibleDemo {
+  background:
+    linear-gradient(#041327bc, #07162920 38%, #0a1a2f10 57%, #061629dc 100%),
+    url("/warehouse.webp") center bottom / auto 130% no-repeat;
+}
+.demo:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    #0413268c,
+    transparent 28%,
+    transparent 67%,
+    #041326a6
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+.machine {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.demoInner {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  pointer-events: none;
+}
+.demoHeading,
+.hud {
+  position: absolute;
+  top: 5%;
+}
+.demoHeading h2 {
+  font-size: clamp(30px, 3.3vw, 60px);
+  text-shadow: 0 3px 18px #0006;
+}
+.demoHeading .eyebrow {
+  margin-bottom: 12px;
+}
+.hud {
+  background: #0a1a2fbd;
+  backdrop-filter: blur(17px);
+  border: 1px solid #e6f3ff45;
+  border-radius: 16px;
+  box-shadow: 0 10px 34px #07142924;
+}
+.hud {
+  right: 0;
+  padding: 18px 21px;
+  font-size: 14px;
+  min-width: 237px;
+  display: grid;
+  gap: 10px;
+  font-variant-numeric: tabular-nums;
+}
+.hud > div,
+.status b {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.hud span {
+  color: #cdd9e9;
+}
+.status b {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--orange);
+}
+.status i {
+  height: 8px;
+  width: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.loading {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  width: 100%;
+  bottom: 48%;
+  font-weight: 600;
+}
+
+@media (max-width: 740px) {
+  .demoHeading {
+    top: 5%;
+  }
+  .demoHeading h2 {
+    font-size: clamp(23px, 6.4vw, 35px);
+  }
+  .demoHeading h2 br {
+    display: none;
+  }
+  .hud {
+    right: 0;
+    left: 0;
+    top: calc(5% + 85px);
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    min-width: 0;
+    padding: 12px 10px;
+    border-radius: 12px;
+  }
+  .hud > div {
+    display: grid;
+    gap: 4px;
+  }
+  .status b {
+    font-size: 10px;
+    gap: 4px;
+  }
+}
+@media (max-height: 580px) {
+  .demoHeading,
+  .hud {
+    top: 3%;
+  }
+  .demoHeading h2 {
+    font-size: 22px;
+  }
+  .demoHeading .eyebrow {
+    display: none;
+  }
+  .hud {
+    display: flex;
+    left: auto;
+    right: 0;
+    padding: 8px;
+    gap: 10px;
+    min-width: 0;
+    font-size: 11px;
+  }
+  .hud > div {
+    display: grid;
+    gap: 2px;
+  }
+}
+
+@media (min-aspect-ratio: 21/9) {
+  .demo.visibleDemo {
+    background-size: cover;
+  }
+}
