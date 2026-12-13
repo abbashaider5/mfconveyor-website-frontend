@@ -10,7 +10,7 @@
   color: var(--navy);
   background:
     radial-gradient(820px 460px at 8% -8%, #1c4d82 0%, transparent 58%),
-    radial-gradient(640px 420px at 108% 112%, #f0a00030 0%, transparent 52%),
+    radial-gradient(640px 420px at 108% 112%, #fbb40130 0%, transparent 52%),
     linear-gradient(168deg, #143152 0%, #0a1a2f 46%, #07111c 100%);
 }
 .soon::before {
@@ -176,7 +176,7 @@
   cursor: pointer;
 }
 .soon-submit:hover {
-  background: #f8b000;
+  background: #ffc21a;
 }
 .soon-submit:disabled {
   cursor: wait;

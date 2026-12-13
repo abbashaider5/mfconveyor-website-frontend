@@ -74,7 +74,7 @@ dialog.quotePopup {
 .quoteCard :is(input, textarea):focus {
   outline: 0;
   border-color: var(--orange);
-  box-shadow: 0 0 0 3px #f0a00024;
+  box-shadow: 0 0 0 3px #fbb40124;
 }
 .quotePhone {
   display: block;

@@ -4,7 +4,7 @@
 
 :root {
   --navy: #0a1a2f;
-  --orange: #f0a000;
+  --orange: #fbb401;
   --nav: 82px;
   --bar: 42px;
   --stats: 138px;
@@ -312,7 +312,7 @@ h1 span,
 .primary {
   background: var(--orange);
   color: var(--navy);
-  box-shadow: 0 5px 22px #f0a00029;
+  box-shadow: 0 5px 22px #fbb40129;
 }
 #clients small {
   color: #4e5d70;
@@ -562,7 +562,7 @@ figure svg,
   border-color: var(--orange);
 }
 :is(#products, #contact) .quoteAction:hover {
-  box-shadow: 0 4px 11px #f0a00040;
+  box-shadow: 0 4px 11px #fbb40140;
   transform: translateY(-1px);
 }
 .leadContacts {
@@ -684,7 +684,7 @@ figure svg,
 .sectors button[aria-pressed="true"],
 .sectors button:hover {
   border-color: var(--orange);
-  background: #f0a00017;
+  background: #fbb40117;
 }
 .application {
   margin-top: 30px;
