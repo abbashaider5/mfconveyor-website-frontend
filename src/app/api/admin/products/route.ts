@@ -3,6 +3,7 @@ import { embedTexts, productFacts } from "@/lib/embeddings";
 import { adminClient } from "@/lib/supabase-admin";
 
 export const runtime = "nodejs";
+export const maxDuration = 60;
 
 type ProductInput = {
   id?: string;

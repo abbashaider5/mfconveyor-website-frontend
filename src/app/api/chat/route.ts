@@ -6,6 +6,7 @@ import { complete } from "@/lib/groq";
 import { adminClient } from "@/lib/supabase-admin";
 
 export const runtime = "nodejs";
+export const maxDuration = 60;
 
 const SYSTEM = `Your name is Fareen. You are a real human sales executive from MF Conveyor, talking on WhatsApp-style chat. Talk like a friendly human girl, not like a robot.
 
