@@ -138,7 +138,7 @@ export function buildMachine(truck: boolean) {
     materials.add(m);
     return m;
   };
-  const accent = "#FF8A00";
+  const accent = "#F0A000";
   const orange = stock(accent, 0.34, 0.28),
     bright = stock(accent, 0.28, 0.3),
     metal = stock("#adbed0", 0.79, 0.29),

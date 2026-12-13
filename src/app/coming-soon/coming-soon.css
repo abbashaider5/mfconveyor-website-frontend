@@ -1,37 +1,30 @@
 .soon {
-  min-height: 100vh;
-  display: grid;
-  grid-template-columns: minmax(320px, 0.86fr) minmax(420px, 1.14fr);
-  background: #fff;
-  color: var(--navy);
-}
-.soon-brand {
   position: relative;
   isolation: isolate;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 48px;
   min-height: 100vh;
-  padding: 48px 52px 40px;
-  color: #f3f6fb;
-  background:
-    radial-gradient(900px 420px at 0% 0%, #1a3d68 0%, transparent 58%),
-    linear-gradient(165deg, #102844 0%, #0a1a2f 52%, #07111d 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 20px;
   overflow: hidden;
+  color: var(--navy);
+  background:
+    radial-gradient(820px 460px at 8% -8%, #1c4d82 0%, transparent 58%),
+    radial-gradient(640px 420px at 108% 112%, #f0a00030 0%, transparent 52%),
+    linear-gradient(168deg, #143152 0%, #0a1a2f 46%, #07111c 100%);
 }
-.soon-brand::before {
+.soon::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
   background-image:
-    linear-gradient(#ffffff14 1px, transparent 1px),
-    linear-gradient(90deg, #ffffff14 1px, transparent 1px);
-  background-size: 42px 42px;
-  mask-image: linear-gradient(180deg, #000 0%, transparent 78%);
+    linear-gradient(#ffffff12 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff12 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at center, #000 0%, transparent 72%);
 }
-.soon-brand::after {
+.soon::after {
   content: "";
   position: absolute;
   left: 0;
@@ -40,149 +33,79 @@
   width: 6px;
   background: var(--orange);
 }
-.soon-logo {
-  display: block;
-  width: min(100%, 340px);
+.soon-card {
+  width: min(100%, 460px);
+  padding: 36px 32px 28px;
+  border-radius: 22px;
   background: #fff;
-  border-radius: 14px;
-  padding: 16px 18px 14px;
-  box-shadow: 0 16px 40px #0000002e;
+  box-shadow: 0 28px 70px #0000004d;
+  text-align: center;
 }
-.soon-logo img {
+.soon-mark {
   display: block;
-  width: 100%;
+  width: min(100%, 280px);
   height: auto;
+  margin: 0 auto 26px;
 }
-.soon-kicker {
-  margin: 36px 0 0;
-  color: var(--orange);
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-.soon-tagline {
-  margin: 10px 0 0;
-  max-width: 16ch;
-  color: #fff;
-  font-family: "Manrope Variable", Arial, sans-serif;
-  font-size: clamp(32px, 3vw, 46px);
-  font-weight: 800;
-  letter-spacing: -0.045em;
-  line-height: 1.05;
-}
-.soon-brand-foot p {
-  margin: 0 0 16px;
-  color: #d5deea;
-  font-size: 15px;
-}
-.soon-brand-foot ul {
-  list-style: none;
+.soon h1 {
   margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 10px;
-}
-.soon-brand-foot a {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  color: #f7f9fc;
-  font-size: 15px;
-  font-weight: 600;
-  line-height: 1.4;
-}
-.soon-brand-foot svg {
-  width: 18px;
-  height: 18px;
-  margin-top: 1px;
-  color: var(--orange);
-  flex: none;
-}
-.soon-brand-foot a:hover {
-  color: var(--orange);
-}
-.soon-main {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 22px;
-  padding: clamp(28px, 4vh, 48px) clamp(28px, 4vw, 72px);
-}
-.soon-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin: 0 0 18px;
-  padding: 6px 12px 6px 10px;
-  border-radius: 999px;
-  background: #fff4e5;
-  color: #9a4d00;
-  font-size: 13px;
+  color: var(--navy);
+  font-size: clamp(36px, 5vw, 48px);
   font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
 }
-.soon-eyebrow::before {
-  content: "";
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--orange);
-  box-shadow: 0 0 0 4px #ff8a0030;
-}
-.soon-copy h1 {
-  margin: 0;
-  max-width: 15em;
-  font-size: clamp(34px, 3.2vw, 48px);
-}
-.soon-copy > p {
-  max-width: 58ch;
+.soon-card > p {
   margin: 12px 0 0;
-  font-size: 16px;
+  color: #5c6b7c;
+  font-size: 17px;
+  line-height: 1.5;
 }
-.soon-points {
-  display: grid;
-  gap: 8px;
-  margin: 14px 0 0;
+.soon-gate {
+  margin-top: 36px;
   padding: 0;
-  list-style: none;
+  border: 0;
+  background: none;
+  color: #8b97a6;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  cursor: pointer;
 }
-.soon-points li {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: #24364c;
-  font-weight: 600;
-}
-.soon-points li::before {
-  content: "";
-  width: 8px;
-  height: 8px;
-  border-radius: 2px;
-  background: var(--orange);
-  flex: none;
+.soon-gate:hover {
+  color: #5c6b7c;
 }
 .soon-access {
-  max-width: 560px;
-  padding: 22px 22px 20px;
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  background: #f7f9fc;
-  box-shadow: 0 10px 30px #0a1a2f0a;
+  margin-top: 16px;
+  padding: 16px;
+  border: 1px solid #ead3a2;
+  border-radius: 14px;
+  background: #fffdf8;
+  text-align: left;
 }
-.soon-access h2 {
-  margin: 0;
-  font-size: 24px;
+.soon-warn {
+  margin: 0 0 14px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #fff1d6;
+  color: #7a3412;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
 }
-.soon-access > p {
-  margin: 6px 0 14px;
-  font-size: 15px;
+.soon-warn strong {
+  display: block;
+  margin-bottom: 2px;
+  color: #9a3412;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 .soon-access label {
   display: block;
   margin-bottom: 8px;
-  font-size: 14px;
+  color: var(--navy);
+  font-size: 13px;
   font-weight: 700;
 }
 .soon-field {
@@ -190,15 +113,15 @@
 }
 .soon-field input {
   width: 100%;
-  height: 52px;
-  border: 1px solid #c5ced8;
-  border-radius: 12px;
-  padding: 0 108px 0 16px;
+  height: 48px;
+  border: 1px solid #d7c7a4;
+  border-radius: 10px;
+  padding: 0 96px 0 14px;
   background: #fff;
   color: var(--navy);
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 700;
-  letter-spacing: 0.28em;
+  letter-spacing: 0.22em;
 }
 .soon-field input:placeholder-shown {
   font-weight: 500;
@@ -214,82 +137,56 @@
 }
 .soon-reveal {
   position: absolute;
-  top: 8px;
-  right: 8px;
+  top: 6px;
+  right: 6px;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  height: 40px;
-  padding: 0 12px;
+  gap: 5px;
+  height: 36px;
+  padding: 0 10px;
   border: 0;
   border-radius: 8px;
-  background: #eef3f8;
+  background: #f4efe6;
   color: var(--navy);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 700;
   cursor: pointer;
 }
 .soon-reveal svg {
-  width: 16px;
-  height: 16px;
-}
-.soon-reveal:hover {
-  background: #e2eaf3;
-}
-.soon-help,
-.soon-error {
-  margin: 10px 0 0;
-  font-size: 14px;
-}
-.soon-help {
-  color: #536172;
+  width: 15px;
+  height: 15px;
 }
 .soon-error {
+  margin: 8px 0 0;
   color: #9f1239;
+  font-size: 14px;
   font-weight: 600;
+  line-height: 1.45;
 }
 .soon-submit {
   width: 100%;
-  height: 50px;
-  margin-top: 14px;
+  height: 46px;
+  margin-top: 12px;
   border: 0;
-  border-radius: 12px;
+  border-radius: 10px;
   background: var(--orange);
   color: var(--navy);
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 800;
   cursor: pointer;
 }
 .soon-submit:hover {
-  background: #ff9a22;
+  background: #f8b000;
 }
 .soon-submit:disabled {
   cursor: wait;
   opacity: 0.72;
 }
-@media (max-width: 980px) {
+@media (max-width: 520px) {
   .soon {
-    grid-template-columns: 1fr;
+    padding: 24px 16px;
   }
-  .soon-brand,
-  .soon-main {
-    min-height: auto;
-  }
-  .soon-brand {
-    gap: 28px;
-    padding: 28px 22px 24px;
-  }
-  .soon-tagline {
-    max-width: none;
-    font-size: 34px;
-  }
-  .soon-kicker {
-    margin-top: 22px;
-  }
-  .soon-main {
-    padding: 32px 22px 48px;
-  }
-  .soon-copy h1 {
-    max-width: none;
+  .soon-card {
+    padding: 28px 18px 22px;
   }
 }

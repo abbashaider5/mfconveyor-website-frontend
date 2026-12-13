@@ -57,7 +57,7 @@ export function CTA({ product }: { product?: string }) {
 function Logo() {
   return (
     <a href="/" className="logo" aria-label={site.name + " home"}>
-      <img src={site.logo} width="520" height="100" alt={site.name} />
+      <img src={site.logo} width="2172" height="724" alt={site.name} />
     </a>
   );
 }

@@ -21,7 +21,8 @@ dialog.quotePopup {
   padding: 22px 0 16px;
 }
 .quoteBrand .logo {
-  width: 162px;
+  width: 220px;
+  height: auto;
 }
 .quoteBrand .close {
   position: static;
@@ -73,7 +74,7 @@ dialog.quotePopup {
 .quoteCard :is(input, textarea):focus {
   outline: 0;
   border-color: var(--orange);
-  box-shadow: 0 0 0 3px #ff8a0024;
+  box-shadow: 0 0 0 3px #f0a00024;
 }
 .quotePhone {
   display: block;
@@ -133,7 +134,8 @@ dialog.quotePopup {
     padding: 14px 0 12px;
   }
   .quoteBrand .logo {
-    width: 148px;
+    width: 190px;
+    height: auto;
   }
   .quoteCard h2 {
     font-size: 26px;

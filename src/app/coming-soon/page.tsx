@@ -5,8 +5,7 @@ import "./coming-soon.css";
 
 export const metadata: Metadata = {
   title: "Coming soon · MFCONVEYOR",
-  description:
-    "The new Material Flow Conveyor and Automation website is on the way. Authorized team members can open the preview with an access code.",
+  description: "The MFCONVEYOR website is being prepared.",
   robots: { index: false, follow: false },
 };
 

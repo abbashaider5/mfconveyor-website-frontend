@@ -4,7 +4,7 @@
 
 :root {
   --navy: #0a1a2f;
-  --orange: #ff8a00;
+  --orange: #f0a000;
   --nav: 82px;
   --bar: 42px;
   --stats: 138px;
@@ -121,15 +121,13 @@ header {
 }
 .logo {
   display: block;
-  width: clamp(235px, 20vw, 315px);
-  overflow: hidden;
-  aspect-ratio: 5.2;
-  position: relative;
+  height: 58px;
+  width: auto;
 }
 .logo img {
-  width: 100%;
+  display: block;
   height: 100%;
-  object-fit: contain;
+  width: auto;
 }
 nav,
 nav > a,
@@ -314,7 +312,7 @@ h1 span,
 .primary {
   background: var(--orange);
   color: var(--navy);
-  box-shadow: 0 5px 22px #ff8a0029;
+  box-shadow: 0 5px 22px #f0a00029;
 }
 #clients small {
   color: #4e5d70;
@@ -375,6 +373,7 @@ h1 span,
 .viewDemo span {
   display: grid;
   place-items: center;
+  color: var(--navy);
   background: var(--orange);
   border-radius: 50%;
   width: 38px;
@@ -558,12 +557,12 @@ figure svg,
 }
 :is(#products, #contact) .quoteAction {
   background: var(--orange);
-  color: white;
+  color: var(--navy);
   font-weight: 750;
   border-color: var(--orange);
 }
 :is(#products, #contact) .quoteAction:hover {
-  box-shadow: 0 4px 11px #ff8a0040;
+  box-shadow: 0 4px 11px #f0a00040;
   transform: translateY(-1px);
 }
 .leadContacts {
@@ -685,7 +684,7 @@ figure svg,
 .sectors button[aria-pressed="true"],
 .sectors button:hover {
   border-color: var(--orange);
-  background: #ff8a0017;
+  background: #f0a00017;
 }
 .application {
   margin-top: 30px;
@@ -969,7 +968,8 @@ dialog::backdrop {
     width: 89%;
   }
   .logo {
-    width: 211px;
+    height: 44px;
+    width: auto;
   }
   .contactbar {
     font-size: 12px;

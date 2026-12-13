@@ -115,8 +115,8 @@ export default function QuotePopup({
             <Image
               src={site.logo}
               alt={site.name}
-              width={2170}
-              height={725}
+              width={2172}
+              height={724}
               unoptimized
             />
           </span>

@@ -7,7 +7,7 @@ export const site = {
   whatsapp: "+91 98765 43210",
   email: "hello@mfconveyor.com",
   address: "IMT Manesar, Gurugram, Haryana, India",
-  logo: "/mfconveyor.svg",
+  logo: "/mfconveyor-logo.png",
 };
 export const contact = {
   phone: "tel:" + site.phone.replace(/\s/g, ""),
