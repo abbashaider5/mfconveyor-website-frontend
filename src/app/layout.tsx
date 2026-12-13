@@ -4,6 +4,7 @@ import "@fontsource-variable/manrope/index.css";
 import "./globals.css";
 import { site } from "@/config/site";
 import Frame from "@/components/Frame";
+import ChatWidget from "@/components/ChatWidget";
 import { JsonLd, meta } from "@/components/Pages";
 import "./inside.css";
 export const metadata: Metadata = {
@@ -37,6 +38,7 @@ export default function RootLayout({
           }}
         />
         <Frame>{children}</Frame>
+        <ChatWidget title="Chat with Fareen" />
       </body>
     </html>
   );

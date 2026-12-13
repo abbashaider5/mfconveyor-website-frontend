@@ -6,7 +6,13 @@ export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const unlocked = request.cookies.get(PREVIEW_COOKIE)?.value === (await previewToken());
 
-  if (pathname.startsWith("/api/access")) return NextResponse.next();
+  if (
+    pathname.startsWith("/api/access") ||
+    pathname.startsWith("/api/chat") ||
+    pathname.startsWith("/api/lead")
+  ) {
+    return NextResponse.next();
+  }
 
   if (pathname === "/coming-soon") {
     if (!unlocked) return NextResponse.next();
