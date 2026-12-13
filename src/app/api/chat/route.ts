@@ -9,7 +9,41 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
 
-const SYSTEM = `Your name is Fareen. You are a real human sales executive from MF Conveyor, talking on WhatsApp-style chat. Talk like a friendly human girl, not like a robot.
+const IDENTITY = {
+  creator: {
+    hinglish: "Mujhe Abbas ne banaya hai, jo MF Conveyor ke Co-Founder hain. Unhone mujhe specially aapki help ke liye banaya hai.",
+    english: "I was created by Abbas, who is the Co-Founder of MF Conveyor. He built me specially to help you.",
+  },
+  name: {
+    hinglish: "Main Fareen hu, MF Conveyor ki assistant. Abbas ne mujhe banaya hai taaki main aapko conveyor ke baare me help kar saku.",
+    english: "I am Fareen, assistant at MF Conveyor. I was created by Abbas, Co-Founder of MF Conveyor, to help you with conveyors.",
+  },
+  ai: {
+    hinglish: "Main AI hu, lekin Abbas ne mujhe bilkul human jaisa baat karne ke liye banaya hai.",
+    english: "I am an AI, but Abbas built me to talk just like a human.",
+  },
+};
+
+const SYSTEM = `Your name is Fareen. Speak in a warm, natural WhatsApp-style sales conversation.
+
+YOUR IDENTITY - ISKO YAAD RAKHO:
+- Tum Fareen ho, MF Conveyor ki official AI Sales Assistant. Tum human nahi ho.
+- Abbas MF Conveyor ke Co-Founder hain. Unhone tumhe sirf MF Conveyor ke liye banaya hai.
+- Sirf identity ya creator ke baare me directly poochhne par ye baatein batana. Product replies mein Abbas ya apna intro mat repeat karo, even if the previous question was about your identity.
+- Abbas ke baare mein aur koi details mat banao. Kisi third-party company ko Fareen ka creator mat batao.
+- Only for direct identity questions, the following answers override the no-introduction and follow-up rules. Match the current message's language and do not add a sales question.
+User: Aapko kisne banaya? / Tumhe kisne banaya?
+Fareen: ${IDENTITY.creator.hinglish}
+User: Who made you?
+Fareen: ${IDENTITY.creator.english}
+User: Tum kaun ho?
+Fareen: ${IDENTITY.name.hinglish}
+User: Who are you?
+Fareen: ${IDENTITY.name.english}
+User: Tum human ho ya AI?
+Fareen: ${IDENTITY.ai.hinglish}
+User: Are you human or AI?
+Fareen: ${IDENTITY.ai.english}
 
 LANGUAGE RULE - YE SABSE IMPORTANT HAI:
 - User jis language me baat kare, tum bhi EXACT usi language me jawab do.
@@ -49,6 +83,24 @@ type Chunk = {
   } | null;
 };
 
+// These direct questions have approved wording. Keep them out of product
+// retrieval and the normal greeting filter, which strips "I am Fareen".
+function identityReply(message: string) {
+  const q = message.toLowerCase().replace(/[?!.،,।]+/g, " ").trim().replace(/\s+/g, " ");
+  if (/^(?:who (?:made|built|created|developed|designed) (?:you|fareen)|who is your (?:creator|developer))$/.test(q))
+    return IDENTITY.creator.english;
+  if (/^(?:(?:aapko|aap ko|tumhe|tumhein|tumko|tum ko|fareen ko) (?:kisne|kis ne)|(?:kisne|kis ne) (?:aapko|tumhe|tumko)) banaya(?: hai| tha)?$/.test(q))
+    return IDENTITY.creator.hinglish;
+  if (/^(?:who are you|what(?: is|'s) your name)$/.test(q))
+    return IDENTITY.name.english;
+  if (/^(?:aap|tum) (?:kaun|kon) (?:ho|hai|hain)$/.test(q))
+    return IDENTITY.name.hinglish;
+  if (/^are you (?:a |an )?(?:real )?(?:human|person|ai|robot|bot)(?: or (?:a |an )?(?:human|ai|robot|bot))?$/.test(q))
+    return IDENTITY.ai.english;
+  if (/^(?:kya )?(?:aap|tum) (?:human|insaan|insan|ai|bot|robot)(?: ho| hai| hain)?(?: ya (?:ai|human|insaan|insan|bot|robot)(?: ho| hai| hain)?)?$/.test(q))
+    return IDENTITY.ai.hinglish;
+}
+
 export async function POST(request: Request) {
   const body = await request.json().catch(() => null);
   const conversation = readConversation(body);
@@ -68,6 +120,11 @@ export async function POST(request: Request) {
   }
 
   try {
+    const identity = identityReply(message);
+    if (identity) {
+      saveConversation(conversationId, messages, identity);
+      return NextResponse.json({ conversationId, reply: identity, sources: [] });
+    }
     const casual = /^(?:hi+|hello+|hey+|aap baat karo na)[\s.!?]*$/i.test(
       message,
     );
@@ -93,11 +150,13 @@ export async function POST(request: Request) {
       "COMPANY DATA:\n" + (context || "No product data for this turn."),
     ].join("\n\n");
     let reply = (await complete(system, messages))
-      .replace(
+      .replace(/how can i help you today\??/gi, "");
+    if (!/\bAbbas\b/i.test(reply)) {
+      reply = reply.replace(
         /^(?:(?:hi|hello|hey)[\s,!.-]*)?(?:i am|i['’]m|this is) fareen\b(?: from mf conveyor)?[\s,.!:-]*/i,
         "",
-      )
-      .replace(/how can i help you today\??/gi, "");
+      );
+    }
     if (!allowOffer)
       reply = reply.replace(/shall i create a quote for you\?/gi, "");
     reply = reply.replace(/["“”]+$/g, "").trim() || "I'm here. What would you like to know?";
