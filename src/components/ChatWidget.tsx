@@ -2,6 +2,7 @@
 
 import { type FormEvent, useEffect, useRef, useState } from "react";
 import { ArrowUpRight, ChevronUp, Minus, Send, X } from "lucide-react";
+import { GREETING, type ChatMessage } from "@/lib/chat";
 import "./chat-widget.css";
 
 type Source = { name: string; url: string };
@@ -15,7 +16,7 @@ type Item = {
 };
 
 const QUICK = ["Belt Conveyor Price", "Roller Conveyor Price", "Get Quote"];
-const GREETING = "Hi, I am Fareen from MF Conveyor. How can I help you today?";
+const CHAT_SESSION = "mf-fareen-conversation";
 const clock = new Intl.DateTimeFormat("en-US", {
   hour: "numeric",
   minute: "2-digit",
@@ -128,13 +129,25 @@ export default function ChatWidget({
     email: "",
     requirement: "",
   });
-  const [messages, setMessages] = useState<Item[]>(() => [
-    { role: "bot", text: GREETING, time: new Date() },
-  ]);
+  const [messages, setMessages] = useState<Item[]>([]);
+  const hasGreeted = useRef(false);
+  const conversationId = useRef<string | undefined>(undefined);
   const logRef = useRef<HTMLDivElement>(null);
   const launcher = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLElement>(null);
   const input = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (!messages.length) return;
+    try {
+      sessionStorage.setItem(
+        CHAT_SESSION,
+        JSON.stringify({ conversationId: conversationId.current, messages }),
+      );
+    } catch {
+      // Keep chatting in memory if tab storage is unavailable.
+    }
+  }, [messages]);
 
   useEffect(() => {
     try {
@@ -198,6 +211,29 @@ export default function ChatWidget({
   }
   function expand() {
     hideHello();
+    if (!hasGreeted.current) {
+      hasGreeted.current = true;
+      let history: Item[] = [];
+      try {
+        const saved = JSON.parse(
+          sessionStorage.getItem(CHAT_SESSION) || "null",
+        );
+        if (saved?.messages?.[0]?.text === GREETING) {
+          history = saved.messages.map((item: Item) => ({
+            ...item,
+            time: new Date(item.time),
+          }));
+          conversationId.current = saved.conversationId;
+        }
+      } catch {
+        // First visit or unavailable tab storage.
+      }
+      setMessages(
+        history.length
+          ? history
+          : [{ role: "bot", text: GREETING, time: new Date() }],
+      );
+    }
     setView("open");
   }
   function collapse(mode: "minimized" | "closed") {
@@ -218,19 +254,28 @@ export default function ChatWidget({
     setError("");
     setQuote(false);
     setDraft("");
-    setMessages((items) => [
-      ...items,
+    const next: Item[] = [
+      ...messages,
       { role: "user", text: message, time: new Date() },
-    ]);
+    ];
+    setMessages(next);
+    const history: ChatMessage[] = next.map((item) => ({
+      role: item.role === "bot" ? "assistant" : "user",
+      content: item.text,
+    }));
     setTyping(true);
     try {
       const response = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message }),
+        body: JSON.stringify({
+          conversationId: conversationId.current,
+          messages: history,
+        }),
       });
       const body = await response.json();
       if (!response.ok) throw new Error(body.error || "Chat failed.");
+      conversationId.current = body.conversationId;
       const reply = String(body.reply || "");
       const sources: Source[] = body.sources || [];
       setMessages((items) => [
@@ -466,7 +511,9 @@ export default function ChatWidget({
               key={label}
               type="button"
               disabled={typing}
-              data-active={typing && messages[messages.length - 1].text === label}
+              data-active={
+                typing && messages[messages.length - 1].text === label
+              }
               onClick={() => ask(label)}
             >
               {label}
