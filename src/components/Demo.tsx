@@ -154,7 +154,7 @@ export default function Demo({ truck = false }: { truck?: boolean }) {
           <div className={complete ? "driveHint finished" : "driveHint"}>
             {complete
               ? "LOADING COMPLETE - READY TO DISPATCH"
-              : "SCROLL KARO - CONVEYOR TUMHARE SCROLL SE CHALEGA"}
+              : "SCROLL - THE CONVEYOR MOVES AS YOU SCROLL"}
           </div>
         </div>
       </div>
