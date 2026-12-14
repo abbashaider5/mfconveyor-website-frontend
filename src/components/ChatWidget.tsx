@@ -3,19 +3,22 @@
 import { type FormEvent, useEffect, useRef, useState } from "react";
 import { ArrowUpRight, ChevronUp, Minus, Send, X } from "lucide-react";
 import { GREETING, type ChatMessage } from "@/lib/chat";
+import QuoteForm, {
+  currentCopy,
+  hasSubmitted,
+  QUOTE_SAVED,
+  QUOTE_LANGUAGE,
+} from "./QuoteForm";
 import "./chat-widget.css";
 
 type Source = { name: string; url: string };
-type Offer = Source & { price: string };
 type Item = {
   role: "user" | "bot";
   text: string;
   time: Date;
   sources?: Source[];
-  offer?: Offer;
 };
 
-const QUICK = ["Belt Conveyor Price", "Roller Conveyor Price", "Get Quote"];
 const CHAT_SESSION = "mf-fareen-conversation";
 const clock = new Intl.DateTimeFormat("en-US", {
   hour: "numeric",
@@ -32,44 +35,8 @@ function Avatar({ online = false }: { online?: boolean }) {
   );
 }
 
-// Keep the reply intact. Only use a price actually present in the reply.
-function offerFor(
-  question: string,
-  reply: string,
-  sources: Source[],
-): Offer | undefined {
-  const amount = reply.match(
-    /(?:₹|\bINR|\bRs\.?)\s*\d[\d,]*(?:\.\d+)?(?:\s*(?:lakh|crore)s?)?(?:\s*(?:to|[-–])\s*(?:₹|INR|Rs\.?)?\s*\d[\d,]*(?:\.\d+)?)?(?:\s*(?:\/|per\s+)\s*[a-z]+)?/i,
-  )?.[0];
-  if (
-    !amount &&
-    !/\b(price|pricing|cost|quote|quotation)\b/i.test(question) &&
-    !/\b(on quote|price|pricing|quotation|request a quote|get quote)\b/i.test(
-      reply,
-    )
-  )
-    return;
-
-  const candidates = sources
-    .filter((s) => s.url && s.name)
-    .sort((a, b) => b.name.length - a.name.length);
-  const match = (text: string) =>
-    candidates.find((s) => text.toLowerCase().includes(s.name.toLowerCase()));
-  const product =
-    match(reply) ?? match(question) ?? sources.find((s) => s.url && s.name);
-  if (!product) return;
-  return { ...product, price: amount ?? "Price on quote" };
-}
-
-function Message({
-  item,
-  onQuote,
-}: {
-  item: Item;
-  onQuote: (name: string) => void;
-}) {
-  const { role, text, time, offer } = item;
-  const links = item.sources?.filter((s) => s.url && s.url !== offer?.url);
+function Message({ item }: { item: Item }) {
+  const { role, text, time, sources: links } = item;
   return (
     <div className={`mf-chat-row ${role}`}>
       {role === "bot" && <Avatar />}
@@ -87,23 +54,6 @@ function Message({
             </div>
           )}
         </div>
-        {offer && (
-          <div className="mf-chat-offer">
-            <strong>{offer.name}</strong>
-            <p className="mf-chat-price">
-              <span>{offer.price}</span>
-              <small>Best Price</small>
-            </p>
-            <div>
-              <a href={offer.url}>
-                View Product <ArrowUpRight size={13} />
-              </a>
-              <button type="button" onClick={() => onQuote(offer.name)}>
-                Get Quote
-              </button>
-            </div>
-          </div>
-        )}
         <time dateTime={time.toISOString()}>{clock.format(time)}</time>
       </div>
     </div>
@@ -123,12 +73,25 @@ export default function ChatWidget({
   const [saving, setSaving] = useState(false);
   const [draft, setDraft] = useState("");
   const [error, setError] = useState("");
-  const [lead, setLead] = useState({
-    name: "",
-    phone: "",
-    email: "",
-    requirement: "",
-  });
+  const [copy, setCopy] = useState(currentCopy);
+  const [submitted, setSubmitted] = useState(false);
+  const quick = submitted
+    ? [copy.belt, copy.roller]
+    : [copy.belt, copy.roller, copy.title];
+  useEffect(() => {
+    const sync = () => {
+      const saved = hasSubmitted();
+      setSubmitted(saved);
+      if (saved) setQuote(false);
+    };
+    sync();
+    window.addEventListener(QUOTE_SAVED, sync);
+    window.addEventListener("storage", sync);
+    return () => {
+      window.removeEventListener(QUOTE_SAVED, sync);
+      window.removeEventListener("storage", sync);
+    };
+  }, []);
   const [messages, setMessages] = useState<Item[]>([]);
   const hasGreeted = useRef(false);
   const conversationId = useRef<string | undefined>(undefined);
@@ -190,9 +153,11 @@ export default function ChatWidget({
     if (!node) return;
     const last = node.lastElementChild as HTMLElement | null;
     const target =
-      last && last.offsetHeight > node.clientHeight - 30
-        ? last.offsetTop - 14
-        : node.scrollHeight;
+      quote && last?.previousElementSibling
+        ? (last.previousElementSibling as HTMLElement).offsetTop - 8
+        : last && last.offsetHeight > node.clientHeight - 30
+          ? last.offsetTop - 14
+          : node.scrollHeight;
     node.scrollTo({
       top: target,
       behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -248,17 +213,10 @@ export default function ChatWidget({
       launcher.current?.focus({ preventScroll: true }),
     );
   }
-  function requestQuote(name: string) {
-    setError("");
-    setLead((old) => ({ ...old, requirement: "I need: " + name }));
-    setQuote(true);
-  }
-
-  async function ask(text: string) {
+  async function ask(text: string, quoteClick = false) {
     const message = text.trim();
     if (!message || typing) return;
     setError("");
-    setQuote(false);
     setDraft("");
     const next: Item[] = [
       ...messages,
@@ -277,11 +235,19 @@ export default function ChatWidget({
         body: JSON.stringify({
           conversationId: conversationId.current,
           messages: history,
+          quoteSubmitted: hasSubmitted(),
+          quoteClick,
         }),
       });
       const body = await response.json();
       if (!response.ok) throw new Error(body.error || "Chat failed.");
       conversationId.current = body.conversationId;
+      if (body.copy) {
+        setCopy(body.copy);
+        try {
+          sessionStorage.setItem(QUOTE_LANGUAGE, JSON.stringify(body.copy));
+        } catch {}
+      }
       const reply = String(body.reply || "");
       const sources: Source[] = body.sources || [];
       setMessages((items) => [
@@ -291,11 +257,9 @@ export default function ChatWidget({
           text: reply,
           sources,
           time: new Date(),
-          offer: offerFor(message, reply, sources),
         },
       ]);
-      if (/please share your name and phone|create a get quote/i.test(reply))
-        setQuote(true);
+      if (body.showQuote && !hasSubmitted()) setQuote(true);
     } catch (err) {
       const detail = err instanceof Error ? err.message : "Chat failed.";
       setError(
@@ -304,7 +268,6 @@ export default function ChatWidget({
           : detail,
       );
     } finally {
-      if (message === "Get Quote") setQuote(true);
       setTyping(false);
     }
   }
@@ -314,39 +277,13 @@ export default function ChatWidget({
     ask(draft);
     input.current?.focus({ preventScroll: true });
   }
-  async function onLead(event: FormEvent) {
-    event.preventDefault();
-    if (saving) return;
-    setSaving(true);
-    setError("");
-    try {
-      const response = await fetch("/api/lead", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(lead),
-      });
-      const body = await response.json();
-      if (!response.ok) {
-        setError(body.error || "Could not save the quote request.");
-        return;
-      }
-      setLead({ name: "", phone: "", email: "", requirement: "" });
-      setQuote(false);
-      setMessages((items) => [
-        ...items,
-        {
-          role: "bot",
-          text: "Thank you. Your quote request is saved. Our team will contact you.",
-          time: new Date(),
-        },
-      ]);
-    } catch {
-      setError("Could not save the quote request. Please try again.");
-    } finally {
-      setSaving(false);
-    }
+  function savedQuote() {
+    setQuote(false);
+    setMessages((items) => [
+      ...items,
+      { role: "bot", text: copy.thanks, time: new Date() },
+    ]);
   }
-
   if (!open)
     return (
       <div className="mf-chat-dock">
@@ -428,7 +365,7 @@ export default function ChatWidget({
         aria-live="polite"
       >
         {messages.map((item, index) => (
-          <Message key={index} item={item} onQuote={requestQuote} />
+          <Message key={index} item={item} />
         ))}
         {typing && (
           <div className="mf-chat-row bot">
@@ -444,65 +381,23 @@ export default function ChatWidget({
             </div>
           </div>
         )}
-        {quote && (
-          <form className="mf-chat-form" onSubmit={onLead}>
-            <div>
-              <strong>Get a quote</strong>
-              <button
-                type="button"
-                disabled={saving}
-                aria-label="Dismiss quote form"
-                onClick={() => {
-                  setQuote(false);
-                  setError("");
-                }}
-              >
-                <X size={17} />
-              </button>
-            </div>
-            <input
-              required
-              aria-label="Name"
-              autoComplete="name"
-              placeholder="Name"
-              value={lead.name}
-              onChange={(event) =>
-                setLead({ ...lead, name: event.target.value })
-              }
-            />
-            <input
-              required
-              type="tel"
-              aria-label="Phone"
-              autoComplete="tel"
-              placeholder="Phone"
-              value={lead.phone}
-              onChange={(event) =>
-                setLead({ ...lead, phone: event.target.value })
-              }
-            />
-            <input
-              type="email"
-              aria-label="Email"
-              autoComplete="email"
-              placeholder="Email (optional)"
-              value={lead.email}
-              onChange={(event) =>
-                setLead({ ...lead, email: event.target.value })
-              }
-            />
-            <textarea
-              aria-label="Requirement"
-              placeholder="Requirement"
-              value={lead.requirement}
-              onChange={(event) =>
-                setLead({ ...lead, requirement: event.target.value })
-              }
-            />
-            <button type="submit" disabled={saving}>
-              {saving ? "Submitting…" : "Submit quote"}
-            </button>
-          </form>
+        {quote && !submitted && (
+          <QuoteForm
+            copy={copy}
+            onDismiss={() => setQuote(false)}
+            onSaving={setSaving}
+            onSuccess={savedQuote}
+            productName={messages
+              .filter((m) => m.role === "user")
+              .map(
+                (m) =>
+                  m.text.match(
+                    /\b(?:(?:industrial|belt|truck|loading|gravity|roller|telescopic|chain|modular|slat|power|assembly|line)\s+)+conveyor\b/i,
+                  )?.[0],
+              )
+              .filter(Boolean)
+              .pop()}
+          />
         )}
         {error && (
           <div className="mf-chat-error" role="alert">
@@ -512,7 +407,7 @@ export default function ChatWidget({
       </div>
       {!quote && (
         <div className="mf-chat-quick">
-          {QUICK.map((label) => (
+          {quick.map((label) => (
             <button
               key={label}
               type="button"
@@ -520,7 +415,7 @@ export default function ChatWidget({
               data-active={
                 typing && messages[messages.length - 1].text === label
               }
-              onClick={() => ask(label)}
+              onClick={() => ask(label, label === copy.title)}
             >
               {label}
             </button>
@@ -532,7 +427,7 @@ export default function ChatWidget({
           ref={input}
           value={draft}
           aria-label="Message Fari"
-          placeholder="Ask Fari anything..."
+          placeholder={copy.ask}
           disabled={saving}
           onChange={(event) => setDraft(event.target.value)}
         />

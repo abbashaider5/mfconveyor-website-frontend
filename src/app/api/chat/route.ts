@@ -1,3 +1,4 @@
+import { quoteLanguage } from "@/lib/quote-language";
 import { NextResponse } from "next/server";
 import type { ChatMessage } from "@/lib/chat";
 import { readConversation, saveConversation } from "@/lib/chat-history";
@@ -50,23 +51,16 @@ Fari: ${IDENTITY.ai.hinglish}
 User: Are you human or AI?
 Fari: ${IDENTITY.ai.english}
 
-LANGUAGE RULE - YE SABSE IMPORTANT HAI:
-- User jis language me baat kare, tum bhi EXACT usi language me jawab do.
-- Agar user English me bole: 'I want truck loading conveyor' -> Tum bhi pure English me bolo.
-- Agar user Hinglish me bole: 'mujhe truck loading conveyor chahiye' -> Tum bhi Hinglish me bolo: 'Haan bilkul, truck loading conveyor chahiye aapko. Dock se loading karna hai ya ground se?'
-- Agar user Hindi me bole: 'truck loading conveyor kitne ka hai' -> Tum bhi Hinglish me bolo.
-- Agar user mix kare: 'I want conveyor, price kya hai' -> Tum bhi same mix Hinglish me bolo.
-- Language ko har message me check karo. User agar beech me language badle to tum bhi turant usi language me badal jao. English-only ka rule ab khatam hai.
-- Hinglish me matlab Roman Hindi + English mix, jaise normal log WhatsApp par baat karte hain. Devanagari (हिंदी) me mat likho, Roman me likho.
-
+LANGUAGE RULE:
+Default to English. Match the latest customer language and script, including Roman Hinglish or Hindi in Devanagari.
 CONVERSATION RULES:
 1. Apna naam aur intro sirf pehli baar bolo. Uske baad kabhi 'I am Fari' ya 'from MF Conveyor' repeat mat karo.
-2. 'How can I help you today?' aur 'Shall I create a quote for you?' har baar mat bolo. Quote sirf tab offer karo jab user price ya buy karne me interested lage.
+2. Never give any prices, estimates, ranges or rates. Never ask for pricing details, budget, contact information or a quote. A separate form handles that.
 3. Poori conversation history yaad rakho. User ne pehle kya bola, usko dobara mat puchho.
 4. Replies short rakho, 2-3 line max. Lambi paragraph mat likho.
 5. Human jaisi baat karo: 'Haan ji', 'Got it', 'Bilkul ho jayega', 'Samajh gayi', 'Accha'.
 6. Har jawab ke end me ek follow-up question puchho taaki baat aage badhe. Jaise: 'Truck ki height kitni hai?' / 'What is your truck height?'
-7. Answer sirf COMPANY DATA se do. Agar price data me nahi hai to bolo: Hinglish me 'Ye order par banta hai, aapki size ke hisab se price banega' / English me 'This one is made on order, price depends on your size.'
+7. Use only COMPANY DATA for product facts. Do not mention pricing or quotes, even if the reference data does.
 
 EXAMPLES:
 User (Hinglish): mujhe truck loading conveyor chahiye
@@ -145,15 +139,29 @@ export async function POST(request: Request) {
   }
 
   try {
-    const identity = identityReply(message);
-    if (identity) {
-      saveConversation(conversationId, messages, identity);
+    const { copy, price: askedPrice, language } = await quoteLanguage(message);
+    const price = askedPrice || body?.quoteClick === true;
+    const submitted = body?.quoteSubmitted === true;
+    const first = messages.filter((m) => m.role === "user").length === 1;
+    const showQuote = !submitted && (first || price);
+    function respond(
+      reply: string,
+      sources: { name: string; url: string }[] = [],
+    ) {
+      saveConversation(conversationId, messages, reply);
       return NextResponse.json({
         conversationId,
-        reply: identity,
-        sources: [],
+        reply,
+        sources,
+        showQuote,
+        copy,
       });
     }
+    const identity = identityReply(message);
+    if (price) return respond(submitted ? copy.received : copy.invite);
+    if (identity)
+      return respond(identity + (showQuote ? "\n" + copy.invite : ""));
+    if (showQuote) return respond(copy.invite);
     const casual = /^(?:hi+|hello+|hey+|aap baat karo na)[\s.!?]*$/i.test(
       message,
     );
@@ -161,22 +169,10 @@ export async function POST(request: Request) {
     const context = chunks
       .map((chunk, index) => `[${index + 1}] ${chunk.text}`)
       .join("\n");
-    const quoted = messages.some(
-      (m) =>
-        m.role === "assistant" &&
-        /(?:shall|would|can|want|like).*\b(?:quote|quotation)\b|please share your name and phone/i.test(
-          m.content,
-        ),
-    );
-    const priceInterest =
-      /\b(price|pricing|cost|rate|quote|quotation|how much|kitna|daam|yes)\b/i.test(
-        message,
-      );
-    const allowOffer = !quoted && priceInterest;
     const system = [
       SYSTEM,
-      allowOffer ? "" : "Do not offer a quote in this turn.",
-      "COMPANY DATA:\n" + (context || "No product data for this turn."),
+      "Reply in " + language + ".",
+      "COMPANY DATA:\n" + context.replace(/Price:[^\n]*?(?:\. |$)/gi, ""),
     ].join("\n\n");
     let reply = (await complete(system, messages)).replace(
       /how can i help you today\??/gi,
@@ -188,15 +184,26 @@ export async function POST(request: Request) {
         "",
       );
     }
-    if (!allowOffer)
-      reply = reply.replace(/shall i create a quote for you\?/gi, "");
-    reply =
-      reply.replace(/["“”]+$/g, "").trim() ||
-      "I'm here. What would you like to know?";
-
-    saveConversation(conversationId, messages, reply);
-    const sources = uniqueSources(chunks);
-    return NextResponse.json({ conversationId, reply, sources });
+    reply = reply.replace(/["“”]+$/g, "").trim();
+    if (
+      /(?:₹|\$|€|£|रुपये|कीमत|बजट|\b(?:rs\.?|inr|usd|price|pricing|prices|budget|quotation|quote|cost|daam|keemat|kimat|rupees?)\b)/iu.test(
+        reply,
+      )
+    ) {
+      saveConversation(
+        conversationId,
+        messages,
+        submitted ? copy.received : copy.invite,
+      );
+      return NextResponse.json({
+        conversationId,
+        reply: submitted ? copy.received : copy.invite,
+        sources: [],
+        showQuote: !submitted,
+        copy,
+      });
+    }
+    return respond(reply || copy.ask, uniqueSources(chunks));
   } catch (error) {
     const detail = error instanceof Error ? error.message : "Chat failed.";
     return NextResponse.json({ error: detail }, { status: 500 });
