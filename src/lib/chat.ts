@@ -1,5 +1,5 @@
 export const GREETING =
-  "Hi, I am Fareen from MF Conveyor. How can I help you today?";
+  "Hi, I am Fari from MF Conveyor. How can I help you today?";
 
 export type ChatMessage = {
   role: "user" | "assistant";

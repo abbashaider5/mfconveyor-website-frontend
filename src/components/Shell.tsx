@@ -304,14 +304,6 @@ export default function Shell({ children }: { children: ReactNode }) {
       <Header />
       {children}
       <Footer />
-      <div className="quickContact">
-        <a aria-label="WhatsApp" href={contact.whatsapp}>
-          <MessageCircle />
-        </a>
-        <a aria-label="Call now" href={contact.phone}>
-          <Phone />
-        </a>
-      </div>
       {selected !== null && (
         <QuotePopup productName={selected} onClose={() => setSelected(null)} />
       )}

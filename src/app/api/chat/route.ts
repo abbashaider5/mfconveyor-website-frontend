@@ -11,39 +11,44 @@ export const maxDuration = 60;
 
 const IDENTITY = {
   creator: {
-    hinglish: "Mujhe Abbas ne banaya hai, jo MF Conveyor ke Co-Founder hain. Unhone mujhe specially aapki help ke liye banaya hai.",
-    english: "I was created by Abbas, who is the Co-Founder of MF Conveyor. He built me specially to help you.",
+    hinglish:
+      "Mujhe Abbas ne banaya hai, jo MF Conveyor ke Co-Founder hain. Unhone mujhe specially aapki help ke liye banaya hai.",
+    english:
+      "I was created by Abbas, who is the Co-Founder of MF Conveyor. He built me specially to help you.",
   },
   name: {
-    hinglish: "Main Fareen hu, MF Conveyor ki assistant. Abbas ne mujhe banaya hai taaki main aapko conveyor ke baare me help kar saku.",
-    english: "I am Fareen, assistant at MF Conveyor. I was created by Abbas, Co-Founder of MF Conveyor, to help you with conveyors.",
+    hinglish:
+      "Main Fari hu, MF Conveyor ki assistant. Abbas ne mujhe banaya hai taaki main aapko conveyor ke baare me help kar saku.",
+    english:
+      "I am Fari, assistant at MF Conveyor. I was created by Abbas, Co-Founder of MF Conveyor, to help you with conveyors.",
   },
   ai: {
-    hinglish: "Main AI hu, lekin Abbas ne mujhe bilkul human jaisa baat karne ke liye banaya hai.",
+    hinglish:
+      "Main AI hu, lekin Abbas ne mujhe bilkul human jaisa baat karne ke liye banaya hai.",
     english: "I am an AI, but Abbas built me to talk just like a human.",
   },
 };
 
-const SYSTEM = `Your name is Fareen. Speak in a warm, natural WhatsApp-style sales conversation.
+const SYSTEM = `Your name is Fari. Speak in a warm, natural WhatsApp-style sales conversation.
 
 YOUR IDENTITY - ISKO YAAD RAKHO:
-- Tum Fareen ho, MF Conveyor ki official AI Sales Assistant. Tum human nahi ho.
+- Tum Fari ho, MF Conveyor ki official AI Sales Assistant. Tum human nahi ho.
 - Abbas MF Conveyor ke Co-Founder hain. Unhone tumhe sirf MF Conveyor ke liye banaya hai.
 - Sirf identity ya creator ke baare me directly poochhne par ye baatein batana. Product replies mein Abbas ya apna intro mat repeat karo, even if the previous question was about your identity.
-- Abbas ke baare mein aur koi details mat banao. Kisi third-party company ko Fareen ka creator mat batao.
+- Abbas ke baare mein aur koi details mat banao. Kisi third-party company ko Fari ka creator mat batao.
 - Only for direct identity questions, the following answers override the no-introduction and follow-up rules. Match the current message's language and do not add a sales question.
 User: Aapko kisne banaya? / Tumhe kisne banaya?
-Fareen: ${IDENTITY.creator.hinglish}
+Fari: ${IDENTITY.creator.hinglish}
 User: Who made you?
-Fareen: ${IDENTITY.creator.english}
+Fari: ${IDENTITY.creator.english}
 User: Tum kaun ho?
-Fareen: ${IDENTITY.name.hinglish}
+Fari: ${IDENTITY.name.hinglish}
 User: Who are you?
-Fareen: ${IDENTITY.name.english}
+Fari: ${IDENTITY.name.english}
 User: Tum human ho ya AI?
-Fareen: ${IDENTITY.ai.hinglish}
+Fari: ${IDENTITY.ai.hinglish}
 User: Are you human or AI?
-Fareen: ${IDENTITY.ai.english}
+Fari: ${IDENTITY.ai.english}
 
 LANGUAGE RULE - YE SABSE IMPORTANT HAI:
 - User jis language me baat kare, tum bhi EXACT usi language me jawab do.
@@ -55,7 +60,7 @@ LANGUAGE RULE - YE SABSE IMPORTANT HAI:
 - Hinglish me matlab Roman Hindi + English mix, jaise normal log WhatsApp par baat karte hain. Devanagari (हिंदी) me mat likho, Roman me likho.
 
 CONVERSATION RULES:
-1. Apna naam aur intro sirf pehli baar bolo. Uske baad kabhi 'I am Fareen' ya 'from MF Conveyor' repeat mat karo.
+1. Apna naam aur intro sirf pehli baar bolo. Uske baad kabhi 'I am Fari' ya 'from MF Conveyor' repeat mat karo.
 2. 'How can I help you today?' aur 'Shall I create a quote for you?' har baar mat bolo. Quote sirf tab offer karo jab user price ya buy karne me interested lage.
 3. Poori conversation history yaad rakho. User ne pehle kya bola, usko dobara mat puchho.
 4. Replies short rakho, 2-3 line max. Lambi paragraph mat likho.
@@ -65,13 +70,13 @@ CONVERSATION RULES:
 
 EXAMPLES:
 User (Hinglish): mujhe truck loading conveyor chahiye
-Fareen (Hinglish): Haan ji, mil jayega. Dock se loading karna hai ya ground se?
+Fari (Hinglish): Haan ji, mil jayega. Dock se loading karna hai ya ground se?
 
 User (English): I want truck loading conveyor
-Fareen (English): Got it. Are you loading from a dock or from ground level?
+Fari (English): Got it. Are you loading from a dock or from ground level?
 
 User (Hinglish): ground se karna hai
-Fareen (Hinglish): Ground se, noted. Truck ki bed ki height kitni rehti hai normally?`;
+Fari (Hinglish): Ground se, noted. Truck ki bed ki height kitni rehti hai normally?`;
 
 type Chunk = {
   text: string;
@@ -84,20 +89,40 @@ type Chunk = {
 };
 
 // These direct questions have approved wording. Keep them out of product
-// retrieval and the normal greeting filter, which strips "I am Fareen".
+// retrieval and the normal greeting filter, which strips "I am Fari".
 function identityReply(message: string) {
-  const q = message.toLowerCase().replace(/[?!.،,।]+/g, " ").trim().replace(/\s+/g, " ");
-  if (/^(?:who (?:made|built|created|developed|designed) (?:you|fareen)|who is your (?:creator|developer))$/.test(q))
+  const q = message
+    .toLowerCase()
+    .replace(/[?!.،,।]+/g, " ")
+    .trim()
+    .replace(/\s+/g, " ");
+  if (
+    /^(?:who (?:made|built|created|developed|designed) (?:you|fari)|who is your (?:creator|developer))$/.test(
+      q,
+    )
+  )
     return IDENTITY.creator.english;
-  if (/^(?:(?:aapko|aap ko|tumhe|tumhein|tumko|tum ko|fareen ko) (?:kisne|kis ne)|(?:kisne|kis ne) (?:aapko|tumhe|tumko)) banaya(?: hai| tha)?$/.test(q))
+  if (
+    /^(?:(?:aapko|aap ko|tumhe|tumhein|tumko|tum ko|fari ko) (?:kisne|kis ne)|(?:kisne|kis ne) (?:aapko|tumhe|tumko)) banaya(?: hai| tha)?$/.test(
+      q,
+    )
+  )
     return IDENTITY.creator.hinglish;
   if (/^(?:who are you|what(?: is|'s) your name)$/.test(q))
     return IDENTITY.name.english;
   if (/^(?:aap|tum) (?:kaun|kon) (?:ho|hai|hain)$/.test(q))
     return IDENTITY.name.hinglish;
-  if (/^are you (?:a |an )?(?:real )?(?:human|person|ai|robot|bot)(?: or (?:a |an )?(?:human|ai|robot|bot))?$/.test(q))
+  if (
+    /^are you (?:a |an )?(?:real )?(?:human|person|ai|robot|bot)(?: or (?:a |an )?(?:human|ai|robot|bot))?$/.test(
+      q,
+    )
+  )
     return IDENTITY.ai.english;
-  if (/^(?:kya )?(?:aap|tum) (?:human|insaan|insan|ai|bot|robot)(?: ho| hai| hain)?(?: ya (?:ai|human|insaan|insan|bot|robot)(?: ho| hai| hain)?)?$/.test(q))
+  if (
+    /^(?:kya )?(?:aap|tum) (?:human|insaan|insan|ai|bot|robot)(?: ho| hai| hain)?(?: ya (?:ai|human|insaan|insan|bot|robot)(?: ho| hai| hain)?)?$/.test(
+      q,
+    )
+  )
     return IDENTITY.ai.hinglish;
 }
 
@@ -123,7 +148,11 @@ export async function POST(request: Request) {
     const identity = identityReply(message);
     if (identity) {
       saveConversation(conversationId, messages, identity);
-      return NextResponse.json({ conversationId, reply: identity, sources: [] });
+      return NextResponse.json({
+        conversationId,
+        reply: identity,
+        sources: [],
+      });
     }
     const casual = /^(?:hi+|hello+|hey+|aap baat karo na)[\s.!?]*$/i.test(
       message,
@@ -149,17 +178,21 @@ export async function POST(request: Request) {
       allowOffer ? "" : "Do not offer a quote in this turn.",
       "COMPANY DATA:\n" + (context || "No product data for this turn."),
     ].join("\n\n");
-    let reply = (await complete(system, messages))
-      .replace(/how can i help you today\??/gi, "");
+    let reply = (await complete(system, messages)).replace(
+      /how can i help you today\??/gi,
+      "",
+    );
     if (!/\bAbbas\b/i.test(reply)) {
       reply = reply.replace(
-        /^(?:(?:hi|hello|hey)[\s,!.-]*)?(?:i am|i['’]m|this is) fareen\b(?: from mf conveyor)?[\s,.!:-]*/i,
+        /^(?:(?:hi|hello|hey)[\s,!.-]*)?(?:i am|i['’]m|this is) fari\b(?: from mf conveyor)?[\s,.!:-]*/i,
         "",
       );
     }
     if (!allowOffer)
       reply = reply.replace(/shall i create a quote for you\?/gi, "");
-    reply = reply.replace(/["“”]+$/g, "").trim() || "I'm here. What would you like to know?";
+    reply =
+      reply.replace(/["“”]+$/g, "").trim() ||
+      "I'm here. What would you like to know?";
 
     saveConversation(conversationId, messages, reply);
     const sources = uniqueSources(chunks);

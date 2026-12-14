@@ -96,33 +96,6 @@ footer .copyright a {
 .copyright span {
   margin-right: auto;
 }
-.quickContact {
-  position: fixed;
-  bottom: 18px;
-  right: 16px;
-  z-index: 25;
-  display: grid;
-  gap: 10px;
-}
-.quickContact a {
-  background: var(--navy);
-  color: white;
-  border: 1px solid #ffffff70;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  box-shadow: 0 4px 16px #0a1a2f45;
-}
-.quickContact a:last-child {
-  background: var(--orange);
-  color: var(--navy);
-  display: none;
-}
-.quickContact a:hover {
-  transform: translateY(-3px);
-}
 .driveHint {
   position: absolute;
   bottom: 5%;
@@ -491,21 +464,6 @@ footer .copyright a {
   .directory,
   .indexList {
     grid-template-columns: 1fr;
-  }
-  .quickContact {
-    bottom: calc(14px + env(safe-area-inset-bottom));
-    right: 9px;
-    gap: 6px;
-  }
-  .quickContact a {
-    width: 41px;
-    height: 41px;
-  }
-  .quickContact a:last-child {
-    display: grid;
-  }
-  .quickContact svg {
-    width: 21px;
   }
   .crumbs {
     padding-block: 14px;

@@ -38,7 +38,7 @@ export default function RootLayout({
           }}
         />
         <Frame>{children}</Frame>
-        <ChatWidget title="Chat with Fareen" />
+        <ChatWidget title="Chat with Fari" />
       </body>
     </html>
   );

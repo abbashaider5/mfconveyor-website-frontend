@@ -111,7 +111,7 @@ function Message({
 }
 
 export default function ChatWidget({
-  title = "Chat with Fareen",
+  title = "Chat with Fari",
 }: {
   title?: string;
 }) {
@@ -163,10 +163,10 @@ export default function ChatWidget({
     const viewport = window.visualViewport;
     const resize = () => {
       node.style.setProperty(
-        "--fareen-height",
+        "--fari-height",
         (viewport?.height ?? window.innerHeight) + "px",
       );
-      node.style.setProperty("--fareen-top", (viewport?.offsetTop ?? 0) + "px");
+      node.style.setProperty("--fari-top", (viewport?.offsetTop ?? 0) + "px");
     };
     resize();
     viewport?.addEventListener("resize", resize);
@@ -218,9 +218,15 @@ export default function ChatWidget({
         const saved = JSON.parse(
           sessionStorage.getItem(CHAT_SESSION) || "null",
         );
-        if (saved?.messages?.[0]?.text === GREETING) {
+        if (
+          saved?.messages?.[0]?.text?.replace("Fareen", "Fari") === GREETING
+        ) {
           history = saved.messages.map((item: Item) => ({
             ...item,
+            text:
+              item.role === "bot"
+                ? item.text.replace(/\bFareen\b/g, "Fari")
+                : item.text,
             time: new Date(item.time),
           }));
           conversationId.current = saved.conversationId;
@@ -294,7 +300,7 @@ export default function ChatWidget({
       const detail = err instanceof Error ? err.message : "Chat failed.";
       setError(
         detail.length > 180
-          ? "Fareen could not answer just now. Please try again."
+          ? "Fari could not answer just now. Please try again."
           : detail,
       );
     } finally {
@@ -347,7 +353,7 @@ export default function ChatWidget({
         {hello && (
           <div className="mf-chat-hello">
             <button type="button" onClick={expand}>
-              <strong>Hi, I am Fareen 👋</strong> How can I help you?
+              <strong>Hi, I am Fari 👋</strong> How can I help you?
             </button>
             <button
               type="button"
@@ -366,14 +372,14 @@ export default function ChatWidget({
               : "mf-chat-launcher"
           }
           type="button"
-          aria-label={view === "minimized" ? "Resume chat with Fareen" : title}
+          aria-label={view === "minimized" ? "Resume chat with Fari" : title}
           aria-expanded={false}
           onClick={expand}
         >
           <Avatar online />
           {view === "minimized" && (
             <>
-              Fareen <ChevronUp size={18} />
+              Fari <ChevronUp size={18} />
             </>
           )}
         </button>
@@ -391,7 +397,7 @@ export default function ChatWidget({
       <div className="mf-chat-head">
         <Avatar online />
         <div className="mf-chat-id">
-          <strong>Fareen</strong>
+          <strong>Fari</strong>
           <span>
             <i />
             Online • Replies Instantly
@@ -430,7 +436,7 @@ export default function ChatWidget({
             <div
               className="mf-chat-typing"
               role="status"
-              aria-label="Fareen is responding"
+              aria-label="Fari is responding"
             >
               <i />
               <i />
@@ -525,8 +531,8 @@ export default function ChatWidget({
         <input
           ref={input}
           value={draft}
-          aria-label="Message Fareen"
-          placeholder="Ask Fareen anything..."
+          aria-label="Message Fari"
+          placeholder="Ask Fari anything..."
           disabled={saving}
           onChange={(event) => setDraft(event.target.value)}
         />

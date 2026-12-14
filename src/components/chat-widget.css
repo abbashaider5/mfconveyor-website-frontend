@@ -117,7 +117,7 @@
   box-shadow:
     0 8px 30px #0a223924,
     0 2px 5px #0a22390a;
-  animation: fareen-enter 0.25s ease-out;
+  animation: fari-enter 0.25s ease-out;
 }
 .mf-chat-hello:after {
   content: "";
@@ -150,14 +150,6 @@
 .mf-chat-form div button:hover {
   background: var(--surface);
 }
-body:has(.mf-chat-dock) .quickContact {
-  right: calc(22px + 60px + 12px);
-  bottom: max(28px, calc(env(safe-area-inset-bottom) + 6px));
-  display: flex;
-}
-body:has(.mf-chat-dock .minimized) .quickContact {
-  right: 195px;
-}
 .mf-chat-panel {
   width: 380px;
   height: min(560px, calc(100dvh - 44px));
@@ -171,9 +163,9 @@ body:has(.mf-chat-dock .minimized) .quickContact {
     0 5px 18px #0a22391a,
     0 0 0 1px #0a22390a;
   outline: none;
-  animation: fareen-enter 0.26s cubic-bezier(0.2, 0.8, 0.25, 1);
+  animation: fari-enter 0.26s cubic-bezier(0.2, 0.8, 0.25, 1);
 }
-@keyframes fareen-enter {
+@keyframes fari-enter {
   from {
     opacity: 0;
     transform: translateY(18px);
@@ -546,21 +538,14 @@ body:has(.mf-chat-dock .minimized) .quickContact {
     overflow: hidden;
   }
   .mf-chat-panel {
-    inset: var(--fareen-top, 0px) 0 auto;
+    inset: var(--fari-top, 0px) 0 auto;
     width: 100%;
-    height: var(--fareen-height, 100dvh);
+    height: var(--fari-height, 100dvh);
     border-radius: 0;
   }
   .mf-chat-dock {
     right: 14px;
     bottom: max(14px, env(safe-area-inset-bottom));
-  }
-  body:has(.mf-chat-dock) .quickContact {
-    right: 84px;
-    bottom: max(24px, calc(env(safe-area-inset-bottom) + 10px));
-  }
-  body:has(.mf-chat-dock .minimized) .quickContact {
-    right: 185px;
   }
   .mf-chat-compose input,
   .mf-chat-form :is(input, textarea) {
